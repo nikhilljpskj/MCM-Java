@@ -134,6 +134,28 @@ public class InMemoryCampaignServiceImpl implements CampaignService {
     }
 
     @Override
+    public CampaignResponse uploadDocxTemplate(Long id, org.springframework.web.multipart.MultipartFile file) {
+        CampaignResponse existing = getCampaignById(id);
+        CampaignResponse updated = CampaignResponse.builder()
+                .id(existing.getId())
+                .name(existing.getName())
+                .subject(existing.getSubject())
+                .bodyHtml("<p>Extracted from DOCX: " + file.getOriginalFilename() + "</p>")
+                .status(existing.getStatus())
+                .batchSize(existing.getBatchSize())
+                .pauseDurationSeconds(existing.getPauseDurationSeconds())
+                .totalRecipients(existing.getTotalRecipients())
+                .sentRecipients(existing.getSentRecipients())
+                .failedRecipients(existing.getFailedRecipients())
+                .scheduledAt(existing.getScheduledAt())
+                .createdAt(existing.getCreatedAt())
+                .updatedAt(java.time.LocalDateTime.now())
+                .build();
+        store.put(id, updated);
+        return updated;
+    }
+
+    @Override
     public void deleteCampaign(Long id) {
         if (!store.containsKey(id)) {
             throw new ResourceNotFoundException("Campaign", id);

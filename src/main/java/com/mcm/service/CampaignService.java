@@ -30,5 +30,7 @@ public interface CampaignService {
 
     CampaignResponse updateCampaignStatus(Long id, CampaignStatusUpdateRequest request);
 
+    CampaignResponse uploadDocxTemplate(Long id, org.springframework.web.multipart.MultipartFile file);
+
     void deleteCampaign(Long id);
 }

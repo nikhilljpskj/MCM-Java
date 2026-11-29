@@ -92,6 +92,14 @@ public class CampaignController {
         return ResponseEntity.ok(updated);
     }
 
+    @PostMapping("/{id}/template/docx")
+    public ResponseEntity<CampaignResponse> uploadDocxTemplate(
+            @PathVariable Long id,
+            @RequestParam("file") org.springframework.web.multipart.MultipartFile file) {
+        CampaignResponse updated = campaignService.uploadDocxTemplate(id, file);
+        return ResponseEntity.ok(updated);
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCampaign(@PathVariable Long id) {
         campaignService.deleteCampaign(id);

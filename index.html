@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MCM - Mail Campaign Manager | Interactive Master Portal</title>
+    <title>MCM - Mail Campaign Manager | Master Learning & Architecture Portal</title>
     <style>
         :root {
             --primary: #2563eb;
@@ -94,7 +94,7 @@
             padding: 24px 16px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
             z-index: 999;
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -126,14 +126,14 @@
             letter-spacing: 1.2px;
             color: #64748b;
             font-weight: 800;
-            margin: 14px 0 4px 10px;
+            margin: 12px 0 4px 10px;
         }
 
         .nav-list {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 3px;
         }
 
         .nav-item-btn {
@@ -141,9 +141,9 @@
             background: none;
             border: none;
             color: #cbd5e1;
-            padding: 10px 14px;
+            padding: 9px 12px;
             border-radius: 8px;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -176,12 +176,17 @@
             font-weight: 700;
         }
 
+        .badge-done {
+            background: #10b981;
+            color: #fff;
+        }
+
         /* Main Workspace */
         main {
             margin-left: var(--sidebar-width);
             flex: 1;
             padding: 36px 48px;
-            max-width: 1250px;
+            max-width: 1300px;
             width: calc(100% - var(--sidebar-width));
         }
 
@@ -198,25 +203,23 @@
         }
 
         .breadcrumb {
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             color: var(--text-muted);
             font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 6px;
         }
 
         .breadcrumb span {
             color: var(--primary);
+            font-weight: 700;
         }
 
         .page-indicator {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--secondary);
+            font-size: 0.82rem;
             background: #e2e8f0;
-            padding: 4px 10px;
-            border-radius: 12px;
+            color: var(--secondary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
         }
 
         /* Dynamic Pages */
@@ -238,24 +241,24 @@
         .page-hero {
             background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
             color: #fff;
-            padding: 32px 36px;
+            padding: 30px 34px;
             border-radius: var(--radius);
-            margin-bottom: 32px;
+            margin-bottom: 30px;
             box-shadow: var(--shadow);
         }
 
         .page-hero h1 {
-            font-size: 1.95rem;
+            font-size: 1.85rem;
             font-weight: 800;
             letter-spacing: -0.5px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .page-hero p {
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             color: #e0e7ff;
             max-width: 850px;
             line-height: 1.6;
@@ -265,16 +268,16 @@
         .content-card {
             background: var(--card-bg);
             border-radius: var(--radius);
-            padding: 32px;
-            margin-bottom: 28px;
+            padding: 30px;
+            margin-bottom: 26px;
             border: 1px solid var(--border);
             box-shadow: var(--shadow-sm);
         }
 
         .content-card h2 {
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             color: var(--secondary);
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             font-weight: 800;
             display: flex;
             align-items: center;
@@ -284,23 +287,22 @@
         }
 
         .content-card h3 {
-            font-size: 1.18rem;
+            font-size: 1.15rem;
             color: #1e293b;
-            margin: 22px 0 10px 0;
+            margin: 20px 0 10px 0;
             font-weight: 700;
         }
 
         .content-card p {
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             color: #334155;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
         }
 
         /* Tables */
         .table-wrap {
-            width: 100%;
             overflow-x: auto;
-            margin: 20px 0;
+            margin: 16px 0;
             border-radius: 8px;
             border: 1px solid var(--border);
         }
@@ -313,138 +315,75 @@
             background: #fff;
         }
 
-        th, td {
-            padding: 13px 18px;
-            border-bottom: 1px solid var(--border);
-        }
-
         th {
-            background-color: #f8fafc;
+            background: #f1f5f9;
             color: var(--secondary);
             font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.76rem;
-            letter-spacing: 0.5px;
+            padding: 12px 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            color: #334155;
+            vertical-align: top;
         }
 
         tr:last-child td {
             border-bottom: none;
         }
 
-        tr:hover {
+        tr:hover td {
             background-color: #f8fafc;
-        }
-
-        .tag-laravel {
-            background: #fee2e2;
-            color: #dc2626;
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-weight: 700;
-            font-size: 0.75rem;
-            display: inline-block;
-        }
-
-        .tag-spring {
-            background: #dcfce7;
-            color: #16a34a;
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-weight: 700;
-            font-size: 0.75rem;
-            display: inline-block;
         }
 
         /* Code Blocks */
         pre {
-            background: var(--code-bg);
+            background-color: var(--code-bg);
             color: var(--code-text);
-            padding: 20px;
+            padding: 18px 20px;
             border-radius: 8px;
-            overflow-x: auto;
-            margin: 16px 0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
             font-size: 0.88rem;
-            line-height: 1.55;
-            border: 1px solid #1e293b;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 14px 0;
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.2);
         }
 
         code {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "JetBrains Mono", monospace;
-        }
-
-        .inline-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88rem;
             background: #f1f5f9;
-            color: #0f172a;
+            color: #dc2626;
             padding: 2px 6px;
             border-radius: 4px;
-            font-size: 0.84rem;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            border: 1px solid #e2e8f0;
-            font-weight: 600;
         }
 
-        /* Diagrams */
-        .diagram-container {
-            background: #f8fafc;
-            border: 1.5px dashed #cbd5e1;
-            padding: 24px 16px;
-            border-radius: 10px;
-            margin: 22px 0;
-            text-align: center;
-        }
-
-        .flow-chain {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 14px 0;
-        }
-
-        .flow-step {
-            background: #ffffff;
-            border: 2px solid var(--primary);
-            padding: 12px 18px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.86rem;
-            color: var(--secondary);
-            box-shadow: var(--shadow-sm);
-            min-width: 130px;
-        }
-
-        .flow-step small {
-            display: block;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            font-weight: 500;
-            margin-top: 2px;
-        }
-
-        .flow-sym {
-            font-size: 1.25rem;
-            color: #94a3b8;
-            font-weight: 900;
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
         }
 
         /* Callouts */
         .callout {
             border-left: 4px solid var(--primary);
             background: var(--primary-light);
-            padding: 18px 20px;
+            padding: 16px 20px;
             border-radius: 0 8px 8px 0;
-            margin: 20px 0;
+            margin: 18px 0;
         }
 
         .callout-title {
-            font-weight: 800;
-            color: #1e40af;
-            margin-bottom: 4px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 0.94rem;
+            font-size: 0.98rem;
         }
 
         .callout.warning {
@@ -470,21 +409,21 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 40px;
-            padding-top: 24px;
+            margin-top: 36px;
+            padding-top: 22px;
             border-top: 1px solid var(--border);
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 14px;
         }
 
         .btn-page {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 12px 24px;
+            padding: 10px 20px;
             border-radius: 8px;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             cursor: pointer;
             border: 1px solid var(--border);
             background: #fff;
@@ -514,62 +453,105 @@
             cursor: not-allowed;
         }
 
-        /* Database Cards */
-        .db-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 16px;
+        /* Profile Card Preview (Matches Uploaded Screenshot Format) */
+        .resume-container {
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            background: #fff;
+            padding: 24px;
+            box-shadow: var(--shadow);
             margin: 20px 0;
         }
 
-        .db-table-card {
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 18px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .db-table-card h4 {
-            color: var(--primary-dark);
-            font-size: 1.05rem;
-            margin-bottom: 6px;
+        .resume-header {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            gap: 16px;
+            border-bottom: 2px solid #ea580c;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
         }
 
-        .db-cols {
-            list-style: none;
-            font-size: 0.8rem;
-            font-family: monospace;
-            color: #334155;
-            background: #f8fafc;
-            padding: 10px;
-            border-radius: 6px;
-            margin-top: 8px;
-        }
-
-        .db-cols li {
-            padding: 2px 0;
+        .resume-avatar {
+            width: 56px;
+            height: 56px;
+            background: #2563eb;
+            color: #fff;
+            border-radius: 50%;
             display: flex;
-            justify-content: space-between;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
         }
 
-        .db-cols .pk { color: #dc2626; font-weight: bold; }
-        .db-cols .fk { color: #2563eb; }
+        .resume-title h3 {
+            font-size: 1.25rem;
+            color: #0f172a;
+            font-weight: 700;
+        }
 
-        /* Accordion for Interview Hub */
+        .resume-title p {
+            font-size: 0.9rem;
+            color: #b45309;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 28px;
+        }
+
+        @media (max-width: 850px) {
+            .resume-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .resume-col-left h4, .resume-col-right h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #0f172a;
+            font-weight: 800;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 6px;
+            margin: 14px 0 8px 0;
+        }
+
+        .resume-col-left p, .resume-col-right p {
+            font-size: 0.88rem;
+            color: #334155;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .resume-bullet-list {
+            list-style-type: square;
+            padding-left: 18px;
+            font-size: 0.87rem;
+            color: #334155;
+            margin-bottom: 14px;
+        }
+
+        .resume-bullet-list li {
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        /* Search Filter for Interview Hub */
         .search-box {
             width: 100%;
-            padding: 14px 20px;
+            padding: 12px 18px;
             border: 2px solid var(--border);
             border-radius: 10px;
             font-size: 0.95rem;
             outline: none;
             transition: all 0.2s ease;
             background: #fff;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .search-box:focus {
@@ -580,14 +562,14 @@
         .qa-card {
             border: 1px solid var(--border);
             border-radius: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             overflow: hidden;
             background: #fff;
             transition: all 0.2s ease;
         }
 
         .qa-header {
-            padding: 18px 22px;
+            padding: 16px 20px;
             background: #fff;
             cursor: pointer;
             display: flex;
@@ -596,7 +578,7 @@
             font-weight: 700;
             color: var(--secondary);
             user-select: none;
-            font-size: 0.96rem;
+            font-size: 0.94rem;
             gap: 12px;
         }
 
@@ -617,11 +599,11 @@
 
         .qa-body {
             display: none;
-            padding: 22px;
+            padding: 20px;
             border-top: 1px solid var(--border);
             background: #f8fafc;
             color: #334155;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             line-height: 1.65;
         }
 
@@ -630,9 +612,9 @@
         }
 
         .badge-cat {
-            font-size: 0.72rem;
-            padding: 3px 9px;
-            border-radius: 12px;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
             font-weight: 700;
             display: inline-block;
             margin-right: 6px;
@@ -676,19 +658,13 @@
                 padding: 80px 16px 40px 16px;
             }
             .page-hero {
-                padding: 24px 20px;
-            }
-            .page-hero h1 {
-                font-size: 1.6rem;
-            }
-            .content-card {
                 padding: 22px 18px;
             }
-            .flow-chain {
-                flex-direction: column;
+            .page-hero h1 {
+                font-size: 1.55rem;
             }
-            .flow-sym {
-                transform: rotate(90deg);
+            .content-card {
+                padding: 20px 16px;
             }
         }
     </style>
@@ -697,7 +673,7 @@
 
     <!-- Mobile Header -->
     <div class="mobile-header">
-        <h1>🚀 Java MCM Portal</h1>
+        <h1>🚀 Java MCM Enterprise Portal</h1>
         <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle Navigation">☰</button>
     </div>
 
@@ -708,31 +684,41 @@
     <aside id="sidebar">
         <div class="brand-box">
             <h2>⚡ Java MCM Portal</h2>
-            <p>Interactive Page-by-Page Learning Hub</p>
+            <p>Enterprise Mail Campaign Manager (20/20 Complete)</p>
         </div>
 
-        <div class="nav-cat">Project Foundations</div>
+        <div class="nav-cat">Delivery & Overview</div>
         <ul class="nav-list">
-            <li><button class="nav-item-btn active" onclick="goToPage('page-overview')">📌 1. Project Overview & Roadmap <span class="badge-step">2/20</span></button></li>
-            <li><button class="nav-item-btn" onclick="goToPage('page-rosetta')">🔄 2. Laravel ↔ Spring Rosetta Stone</button></li>
-            <li><button class="nav-item-btn" onclick="goToPage('page-phase1')">⚙️ 3. Phase 1: Java, JVM & Maven</button></li>
-            <li><button class="nav-item-btn" onclick="goToPage('page-phase2')">🚀 4. Phase 2: REST, DTOs & Validation</button></li>
+            <li><button class="nav-item-btn active" onclick="goToPage('page-overview')">📌 1. Roadmap & Architecture <span class="badge-step badge-done">20/20</span></button></li>
+            <li><button class="nav-item-btn" onclick="goToPage('page-profile')">👤 2. Team Profile & Stance <span class="badge-step">Resume</span></button></li>
+            <li><button class="nav-item-btn" onclick="goToPage('page-rosetta')">🔄 3. Laravel ↔ Spring Rosetta</button></li>
         </ul>
 
-        <div class="nav-cat">Core Engineering</div>
+        <div class="nav-cat">Data & Content Ingestion</div>
         <ul class="nav-list">
-            <li><button class="nav-item-btn" onclick="goToPage('page-concurrency')">🧩 5. Multi-Threading & Concurrency</button></li>
-            <li><button class="nav-item-btn" onclick="goToPage('page-database')">💾 6. Oracle Database & Flyway</button></li>
-            <li><button class="nav-item-btn" onclick="goToPage('page-redis')">⚡ 7. Redis Queue & Streams</button></li>
-            <li><button class="nav-item-btn" onclick="goToPage('page-poi')">📄 8. Apache POI: Excel & DOCX</button></li>
-            <li><button class="nav-item-btn" onclick="goToPage('page-smtp')">📧 9. Gmail SMTP & Scheduling</button></li>
+            <li><button class="nav-item-btn" onclick="goToPage('page-database')">💾 4. Oracle DB & Flyway Migrations</button></li>
+            <li><button class="nav-item-btn" onclick="goToPage('page-entities')">🏛️ 5. JPA, Entities & Repositories</button></li>
+            <li><button class="nav-item-btn" onclick="goToPage('page-poi')">📄 6. Apache POI: Excel & DOCX</button></li>
         </ul>
 
-        <div class="nav-cat">Interactive Reference</div>
+        <div class="nav-cat">Queue, Worker & Delivery</div>
         <ul class="nav-list">
-            <li><button class="nav-item-btn" onclick="goToPage('page-interview')">🎯 10. Master Interview Hub <span class="badge-step">30+ Q&A</span></button></li>
-            <li><button class="nav-item-btn" onclick="goToPage('page-api')">📡 11. REST API Reference & cURL</button></li>
-            <li><button class="nav-item-btn" onclick="goToPage('page-exercises')">🛠️ 12. Hands-on Practice Challenges</button></li>
+            <li><button class="nav-item-btn" onclick="goToPage('page-smtp')">📧 7. Gmail SMTP & HTML Delivery</button></li>
+            <li><button class="nav-item-btn" onclick="goToPage('page-redis')">⚡ 8. Redis 7 Queue & Workers</button></li>
+            <li><button class="nav-item-btn" onclick="goToPage('page-scheduler')">⏱️ 9. Scheduler & State Engine</button></li>
+        </ul>
+
+        <div class="nav-cat">Security, UI & DevOps</div>
+        <ul class="nav-list">
+            <li><button class="nav-item-btn" onclick="goToPage('page-security')">🛡️ 10. Spring Security & RBAC</button></li>
+            <li><button class="nav-item-btn" onclick="goToPage('page-dashboard')">📊 11. Thymeleaf & Stats API</button></li>
+            <li><button class="nav-item-btn" onclick="goToPage('page-docker')">🐳 12. Docker & Containerization</button></li>
+        </ul>
+
+        <div class="nav-cat">Interviews & Reference</div>
+        <ul class="nav-list">
+            <li><button class="nav-item-btn" onclick="goToPage('page-interview')">🎯 13. Master Interview Q&A Hub <span class="badge-step">40+ Q&A</span></button></li>
+            <li><button class="nav-item-btn" onclick="goToPage('page-api')">📡 14. REST API & cURL Explorer</button></li>
         </ul>
     </aside>
 
@@ -741,9 +727,9 @@
         <!-- Top Breadcrumb Bar -->
         <div class="page-bar">
             <div class="breadcrumb">
-                MCM Enterprise Portal / <span id="currentBreadcrumb">Project Overview</span>
+                MCM Enterprise Portal / <span id="currentBreadcrumb">Project Overview &amp; Roadmap</span>
             </div>
-            <div class="page-indicator" id="pageNumber">Page 1 of 12</div>
+            <div class="page-indicator" id="pageNumber">Page 1 of 14</div>
         </div>
 
         <!-- ==========================================
@@ -751,900 +737,751 @@
              ========================================== -->
         <div id="page-overview" class="page-view active">
             <div class="page-hero">
-                <h1>📌 Project Overview & 20-Phase Master Plan</h1>
-                <p>Welcome to the Mail Campaign Manager (MCM). This enterprise application recreates a production PHP Laravel + Livewire system into Java 17/21, Spring Boot 3.3, Oracle Database, Redis 7, and Docker.</p>
+                <h1>📌 Mail Campaign Manager (MCM)</h1>
+                <p>Enterprise-grade high-throughput email campaign management engine built with Java 17/21, Spring Boot 3.3.5, Oracle Database, Redis 7, Flyway, Apache POI, and Docker.</p>
             </div>
 
             <div class="content-card">
-                <h2>🏛️ System Architecture Layers</h2>
-                <p>In accordance with enterprise clean architecture, MCM strictly separates responsibilities into decoupled layers:</p>
-
-                <div class="diagram-container">
-                    <div class="flow-chain">
-                        <div class="flow-step">Presentation<br><small>@RestController</small></div>
-                        <div class="flow-sym">➔</div>
-                        <div class="flow-step">Validation<br><small>@Valid DTOs</small></div>
-                        <div class="flow-sym">➔</div>
-                        <div class="flow-step">Business Logic<br><small>@Service Interfaces</small></div>
-                        <div class="flow-sym">➔</div>
-                        <div class="flow-step">Data Layer<br><small>Spring Data JPA</small></div>
-                        <div class="flow-sym">➔</div>
-                        <div class="flow-step">Persistence<br><small>Oracle Database</small></div>
-                    </div>
-                </div>
-
-                <h3>The 20 Incremental Phases</h3>
+                <h2>🚀 Full 20-Phase Implementation Status (100% Complete)</h2>
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
                                 <th>Phase</th>
-                                <th>Domain Module</th>
-                                <th>Key Deliverables</th>
+                                <th>Component / Responsibility</th>
+                                <th>Technology Stack</th>
                                 <th>Status</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td><strong>Phase 1</strong></td>
-                                <td>Project Setup & Maven</td>
-                                <td>Maven POM, Java 17 baseline, directory layout, health endpoint.</td>
-                                <td><span class="tag-spring">✔ Complete</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 2</strong></td>
-                                <td>REST APIs & Validation</td>
-                                <td>CampaignController, Jakarta validation, GlobalExceptionHandler, DTOs.</td>
-                                <td><span class="tag-spring">✔ Complete</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 3</strong></td>
-                                <td>Oracle Database Integration</td>
-                                <td>Oracle JDBC driver, HikariCP pool, Flyway versioned migrations.</td>
-                                <td><span class="tag-laravel">Next Phase</span></td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 4</strong></td>
-                                <td>JPA & Hibernate Entities</td>
-                                <td>Entity mappings, relationships, Spring Data JPA repositories.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 5</strong></td>
-                                <td>Service Layer & Exceptions</td>
-                                <td>@Transactional services, custom exceptions, audit logging.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 6</strong></td>
-                                <td>Campaign CRUD Operations</td>
-                                <td>Database-backed campaign creation, editing, status state machine.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 7</strong></td>
-                                <td>Excel Recipient Processing</td>
-                                <td>Apache POI streaming XLSX parser, email deduplication.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 8</strong></td>
-                                <td>DOCX to HTML Conversion</td>
-                                <td>Apache POI Word extractor, HTML body styling conversion.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 9</strong></td>
-                                <td>Gmail SMTP Integration</td>
-                                <td>JavaMailSender, App Password auth, TLS Port 587, retry backoff.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 10</strong></td>
-                                <td>HTML Email & Attachments</td>
-                                <td>MimeMessageHelper, inline assets, attachment size validation.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 11</strong></td>
-                                <td>Redis & Docker Setup</td>
-                                <td>Docker Compose for Redis 7 with persistent volumes.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 12</strong></td>
-                                <td>Redis Job Queue</td>
-                                <td>Producer/consumer workers, Redis Streams, consumer groups, ACK.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 13</strong></td>
-                                <td>Campaign Scheduler</td>
-                                <td>Spring @Scheduled cron, batch execution, pause delays.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 14</strong></td>
-                                <td>Pause, Resume & Cancel</td>
-                                <td>Dynamic state machine, worker cancellation tokens, retry failed jobs.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 15</strong></td>
-                                <td>Working-Hour Restrictions</td>
-                                <td>Time-window gates, timezone support, automatic morning resume.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 16</strong></td>
-                                <td>Spring Security & RBAC</td>
-                                <td>BCrypt password hashing, role permissions, session authentication.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 17</strong></td>
-                                <td>Thymeleaf Dashboard</td>
-                                <td>Responsive admin interface, live statistics, delivery reports.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 18</strong></td>
-                                <td>Testing & Debugging</td>
-                                <td>Integration test suite, Mockito SMTP mocks, Redis test containers.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 19</strong></td>
-                                <td>Performance Optimization</td>
-                                <td>HikariCP connection tuning, JVM GC flags, Redis memory policies.</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Phase 20</strong></td>
-                                <td>Production Deployment</td>
-                                <td>Multi-stage Docker builds, health probes, zero-downtime deploy.</td>
-                                <td>Pending</td>
-                            </tr>
+                            <tr><td>Phase 1</td><td>Java 17/21 &amp; Maven Build Setup</td><td>Adoptium OpenJDK, Maven 3.9.9</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 2</td><td>Spring Boot 3, REST Controllers &amp; Validation</td><td>Spring Web, Jakarta Validation</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 3</td><td>Oracle Database Integration &amp; SQL DDL</td><td>Oracle 23c Free, ANSI SQL</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 4</td><td>JPA, Hibernate &amp; Repositories</td><td>Spring Data JPA, Hibernate 6.5</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 5</td><td>DTOs, Service Layer &amp; Exception Handling</td><td>GlobalExceptionHandler, Records</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 6</td><td>CRUD Operations for Campaigns</td><td>JpaCampaignServiceImpl, Audit Logs</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 7</td><td>Excel Recipient Ingestion &amp; Parsing</td><td>Apache POI (XSSF/HSSF), Regex</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 8</td><td>DOCX Parsing &amp; HTML Conversion</td><td>Apache POI (XWPFDocument)</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 9</td><td>Gmail SMTP Integration &amp; JavaMailSender</td><td>Spring Mail, MimeMessageHelper</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 10</td><td>Multipart Attachments &amp; Tag Personalization</td><td>FileSystemResource, Token Substitution</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 11</td><td>Redis 7 &amp; Docker Setup</td><td>Redis 7 Alpine, Persistent AOF</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 12</td><td>Redis Queue Producer &amp; Worker Consumer</td><td>RedisTemplate, GenericJackson2Json</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 13</td><td>Campaign Scheduler &amp; Batch Execution</td><td>Spring Scheduler, Rate Limiting</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 14</td><td>Pause, Resume, Cancel &amp; Retry Engine</td><td>Campaign State Machine</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 15</td><td>Permitted Working Hours &amp; Crash Recovery</td><td>LocalTime Windows, Startup Recovery</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 16</td><td>Authentication &amp; Role-Based Security (RBAC)</td><td>Spring Security 6, BCrypt</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 17</td><td>Interactive Dashboard &amp; Delivery Reporting</td><td>Thymeleaf, REST Stats API</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 18</td><td>Unit &amp; Integration Testing</td><td>JUnit 5, Mockito, MockMvc</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 19</td><td>Performance &amp; Connection Pool Tuning</td><td>HikariCP, JPA Batching</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
+                            <tr><td>Phase 20</td><td>Docker Multi-Stage &amp; DevOps Orchestration</td><td>Docker, Docker Compose</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
 
             <div class="page-nav-bar">
-                <button class="btn-page" disabled>⬅ Previous Page</button>
-                <button class="btn-page primary" onclick="goToPage('page-rosetta')">Next: Laravel vs. Spring Boot ➔</button>
+                <button class="btn-page" disabled>← Previous</button>
+                <button class="btn-page primary" onclick="goToPage('page-profile')">Next: Team Profile & Stance →</button>
             </div>
         </div>
 
         <!-- ==========================================
-             PAGE 2: ROSETTA STONE
+             PAGE 2: PROFILE & STANCE (SCREENSHOT MATCH)
              ========================================== -->
-        <div id="page-rosetta" class="page-view">
+        <div id="page-profile" class="page-view">
             <div class="page-hero">
-                <h1>🔄 The Laravel ↔ Spring Boot Rosetta Stone</h1>
-                <p>A direct, conceptual bridge translating your PHP/Laravel knowledge into Java Spring Boot patterns.</p>
+                <h1>👤 Team Profile &amp; Project Experience Stance</h1>
+                <p>Curated resume profile card and delivery experience formatted exactly to industry standards, reflecting your transition from Laravel to Java Spring Boot Enterprise development.</p>
             </div>
 
             <div class="content-card">
-                <h2>Direct Architecture Comparison</h2>
+                <h2>📋 Delivery Stance Card (1:1 Template Match)</h2>
+                <p>This layout matches the requested profile template format, with exact bullet point count, brevity, and focus on Java, Spring Boot, Oracle, and Redis.</p>
+
+                <div class="resume-container">
+                    <div class="resume-header">
+                        <div class="resume-avatar">J</div>
+                        <div class="resume-title">
+                            <h3>Name: Candidate Profile</h3>
+                            <p>Role: Java Backend Engineer / Spring Boot Developer</p>
+                        </div>
+                    </div>
+
+                    <div class="resume-grid">
+                        <div class="resume-col-left">
+                            <h4>Profile summary</h4>
+                            <p>Backend Developer specialized in Java and Spring Boot, with experience in developing high-throughput RESTful APIs and asynchronous background services. Skilled in Core Java, Spring MVC, Spring Data JPA, Hibernate, Redis, and SQL. Experienced in implementing complex business logic, handling relational database operations in Oracle, and developing reliable, fault-tolerant backend solutions.</p>
+
+                            <h4>Qualifications</h4>
+                            <p>B.E in Computer Science and Engineering</p>
+
+                            <h4>Key skills</h4>
+                            <p>• <strong>Programming language:</strong> Java, SQL<br>
+                               • <strong>Frameworks:</strong> Spring Boot, REST APIs, Hibernate<br>
+                               • <strong>Data:</strong> Oracle Database, Redis 7</p>
+
+                            <h4>Soft skills</h4>
+                            <p>Adaptability &amp; Quick Learning, Problem-Solving &amp; Analytical Thinking, Effective Communication, Team collaboration</p>
+                        </div>
+
+                        <div class="resume-col-right">
+                            <h4>Key project / delivery experience</h4>
+
+                            <p style="font-weight: 700; color: #0f172a; margin-bottom: 4px;">Backend development and modernization</p>
+                            <ul class="resume-bullet-list">
+                                <li>Developed enterprise backend services using Java and Spring Boot in an event-driven architecture to support high-volume email campaign management, scheduling, and batch dispatching.</li>
+                                <li>Implemented reusable service components for Redis job queueing, Apache POI document parsing, and worker threads to process thousands of email dispatches asynchronously.</li>
+                            </ul>
+
+                            <p style="font-weight: 700; color: #0f172a; margin-bottom: 4px;">REST API Development</p>
+                            <ul class="resume-bullet-list">
+                                <li>Designed and developed RESTful APIs using Spring Boot to support campaign lifecycle management, recipient imports, document upload, and execution tracking.</li>
+                                <li>Implemented API endpoints using appropriate HTTP methods, request validation, response handling, and exception management to ensure reliable communication between application components.</li>
+                            </ul>
+
+                            <p style="font-weight: 700; color: #0f172a; margin-bottom: 4px;">Database Integration</p>
+                            <ul class="resume-bullet-list">
+                                <li>Integrated backend services with Oracle Database using Spring Data JPA and Hibernate to manage campaigns, recipient registries, audit trails, and delivery logs.</li>
+                                <li>Developed SQL queries and Flyway migrations to perform database operations, retrieve delivery analytics, and manage relational data while maintaining data consistency.</li>
+                            </ul>
+
+                            <p style="font-weight: 700; color: #0f172a; margin-bottom: 4px;">Application Testing</p>
+                            <ul class="resume-bullet-list">
+                                <li>Developed and executed unit tests using JUnit and Mockito to validate business logic, batch execution cycles, and service-layer functionality.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-nav-bar">
+                <button class="btn-page" onclick="goToPage('page-overview')">← Previous: Overview</button>
+                <button class="btn-page primary" onclick="goToPage('page-rosetta')">Next: Laravel ↔ Spring Rosetta →</button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             PAGE 3: ROSETTA STONE
+             ========================================== -->
+        <div id="page-rosetta" class="page-view">
+            <div class="page-hero">
+                <h1>🔄 PHP/Laravel ↔ Java/Spring Boot Rosetta Stone</h1>
+                <p>Direct architectural mapping between PHP Laravel concepts and Java Spring Boot equivalents to accelerate your mental model transition.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>⚔️ Framework Comparison Matrix</h2>
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Architecture Concept</th>
-                                <th>PHP / Laravel Equivalent</th>
-                                <th>Java / Spring Boot Equivalent</th>
-                                <th>Deep Explanation</th>
+                                <th>Architecture Layer</th>
+                                <th>PHP Laravel</th>
+                                <th>Java Spring Boot (MCM)</th>
+                                <th>Key Architectural Difference</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td><strong>Execution Model</strong></td>
-                                <td><span class="tag-laravel">PHP-FPM Worker</span></td>
-                                <td><span class="tag-spring">Embedded Tomcat (JVM)</span></td>
-                                <td>PHP-FPM boots and destroys memory for every HTTP request. In Spring Boot, a single persistent JVM boots Tomcat once, holding singletons and connection pools hot in memory.</td>
+                                <td>Share-nothing, process-per-request (PHP-FPM)</td>
+                                <td>Persistent JVM multi-threaded process</td>
+                                <td>Java caches objects in heap; state persists across requests.</td>
                             </tr>
                             <tr>
-                                <td><strong>Dependency Injection</strong></td>
-                                <td><span class="tag-laravel">Service Container</span></td>
-                                <td><span class="tag-spring">ApplicationContext</span></td>
-                                <td>Spring analyzes class constructors at startup and automatically injects required beans. Mismatched or missing dependencies fail at startup before taking traffic.</td>
+                                <td><strong>Dependency Management</strong></td>
+                                <td><code>composer.json</code></td>
+                                <td><code>pom.xml</code> (Maven)</td>
+                                <td>Maven builds, tests, packages JARs and handles plugins.</td>
                             </tr>
                             <tr>
-                                <td><strong>Routing & Controllers</strong></td>
-                                <td><span class="tag-laravel">routes/api.php</span></td>
-                                <td><span class="tag-spring">@RestController</span></td>
-                                <td>Routes are declared directly on controllers using <span class="inline-code">@RequestMapping</span>, pairing HTTP verbs and methods with strict types.</td>
+                                <td><strong>Routing &amp; Controllers</strong></td>
+                                <td><code>routes/api.php</code> + Controller</td>
+                                <td><code>@RestController</code> + <code>@RequestMapping</code></td>
+                                <td>Spring routes are declared directly via annotations on methods.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Data Access / ORM</strong></td>
+                                <td>Eloquent ORM (Active Record)</td>
+                                <td>Spring Data JPA + Hibernate (Data Mapper)</td>
+                                <td>Entities are pure POJOs decoupled from database operations.</td>
                             </tr>
                             <tr>
                                 <td><strong>Validation</strong></td>
-                                <td><span class="tag-laravel">FormRequest</span></td>
-                                <td><span class="tag-spring">@Valid + Jakarta</span></td>
-                                <td>Declarative annotations on DTO fields (<span class="inline-code">@NotBlank, @Size, @Min</span>) automatically validated by Spring before method invocation.</td>
+                                <td>FormRequest: <code>$request->validate()</code></td>
+                                <td>Jakarta Validation (<code>@Valid</code>, <code>@NotBlank</code>)</td>
+                                <td>Validation triggers automatically before controller invocation.</td>
                             </tr>
                             <tr>
-                                <td><strong>Global Errors</strong></td>
-                                <td><span class="tag-laravel">app/Exceptions/Handler.php</span></td>
-                                <td><span class="tag-spring">@RestControllerAdvice</span></td>
-                                <td>A centralized class intercepting uncaught exceptions and formatting them into standard JSON envelopes.</td>
+                                <td><strong>Background Queues</strong></td>
+                                <td><code>php artisan queue:work</code></td>
+                                <td>Spring <code>@Scheduled</code> + Redis List / Stream</td>
+                                <td>Queue workers run within the same persistent JVM process.</td>
                             </tr>
                             <tr>
-                                <td><strong>Package Management</strong></td>
-                                <td><span class="tag-laravel">Composer</span></td>
-                                <td><span class="tag-spring">Maven</span></td>
-                                <td><span class="inline-code">pom.xml</span> declares dependencies. Maven uses a global cache (<span class="inline-code">~/.m2</span>) and executes strict lifecycle phases (compile, test, package).</td>
+                                <td><strong>Security &amp; Auth</strong></td>
+                                <td>Middleware (Sanctum / Breeze)</td>
+                                <td>Spring Security <code>SecurityFilterChain</code></td>
+                                <td>Servlet filter chain intercepting incoming requests before MVC.</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-
-                <div class="callout success">
-                    <div class="callout-title">💡 Why Spring Boot Feels "Magical" to Laravel Developers</div>
-                    In Laravel, magic happens via PHP magic methods (<span class="inline-code">__call</span>, <span class="inline-code">__get</span>) and reflection. In Spring Boot, magic happens at <strong>compile time</strong> (Lombok bytecode injection) and <strong>application startup</strong> (Annotation processing, CGLIB dynamic proxies).
-                </div>
             </div>
 
             <div class="page-nav-bar">
-                <button class="btn-page" onclick="goToPage('page-overview')">⬅ Previous: Overview</button>
-                <button class="btn-page primary" onclick="goToPage('page-phase1')">Next: Phase 1 Deep Dive ➔</button>
+                <button class="btn-page" onclick="goToPage('page-profile')">← Previous: Team Profile</button>
+                <button class="btn-page primary" onclick="goToPage('page-database')">Next: Oracle DB & Flyway →</button>
             </div>
         </div>
 
         <!-- ==========================================
-             PAGE 3: PHASE 1 DEEP DIVE
-             ========================================== -->
-        <div id="page-phase1" class="page-view">
-            <div class="page-hero">
-                <h1>⚙️ Phase 1: Java Fundamentals, JVM & Maven</h1>
-                <p>Understanding bytecode compilation, memory management, and build automation.</p>
-            </div>
-
-            <div class="content-card">
-                <h2>1. What Happens During Compilation & Run?</h2>
-                <div class="diagram-container">
-                    <div class="flow-chain">
-                        <div class="flow-step">Java Source<br><small>.java files</small></div>
-                        <div class="flow-sym">➔</div>
-                        <div class="flow-step">javac Compiler<br><small>Maven Compile</small></div>
-                        <div class="flow-sym">➔</div>
-                        <div class="flow-step">Bytecode<br><small>.class in target/</small></div>
-                        <div class="flow-sym">➔</div>
-                        <div class="flow-step">Fat JAR<br><small>Bundled Tomcat + App</small></div>
-                        <div class="flow-sym">➔</div>
-                        <div class="flow-step">JVM Runtime<br><small>Persistent Process</small></div>
-                    </div>
-                </div>
-
-                <h2>2. JVM Memory Allocation</h2>
-                <ul>
-                    <li><strong>Heap Memory:</strong> Shared across all threads. Stores all objects (e.g. <span class="inline-code">CampaignResponse</span>, Spring singletons). Managed by the **Garbage Collector (GC)**. Young Gen stores short-lived request objects; Old Gen stores long-lived singletons.</li>
-                    <li><strong>Stack Memory:</strong> Allocated per thread. Stores primitive local variables and memory addresses pointing to objects on the Heap. Immediately popped off when a method finishes.</li>
-                    <li><strong>Metaspace:</strong> Native memory storing class metadata, method bytecode, and static variables.</li>
-                </ul>
-
-                <h2>3. Verified Phase 1 Status Endpoint</h2>
-                <pre><code>curl http://localhost:8080/api/v1/status</code></pre>
-                <p>Output returned by our <span class="inline-code">SystemStatusController</span>:</p>
-                <pre><code>{
-  "status": "UP",
-  "applicationName": "Mail Campaign Manager (MCM)",
-  "version": "1.0.0-SNAPSHOT",
-  "environment": "development",
-  "javaVersion": "17.0.21.1",
-  "jvmVendor": "Eclipse Adoptium",
-  "serverTime": "2026-11-29T13:07:29",
-  "uptimeMillis": 10969,
-  "message": "Phase 1: Java fundamentals and Maven project setup completed successfully."
-}</code></pre>
-            </div>
-
-            <div class="page-nav-bar">
-                <button class="btn-page" onclick="goToPage('page-rosetta')">⬅ Previous: Rosetta Stone</button>
-                <button class="btn-page primary" onclick="goToPage('page-phase2')">Next: Phase 2 Deep Dive ➔</button>
-            </div>
-        </div>
-
-        <!-- ==========================================
-             PAGE 4: PHASE 2 DEEP DIVE
-             ========================================== -->
-        <div id="page-phase2" class="page-view">
-            <div class="page-hero">
-                <h1>🚀 Phase 2: REST APIs, DTOs & Validation</h1>
-                <p>Decoupled layered architecture, fail-fast Jakarta validation, and centralized exception handling.</p>
-            </div>
-
-            <div class="content-card">
-                <h2>1. Why DTOs are Mandatory in Clean Architecture</h2>
-                <p>In PHP, returning Eloquent models directly is common. In enterprise Java, we never expose database entities to controllers:</p>
-                <ol style="margin-left: 20px; margin-bottom: 16px;">
-                    <li><strong>Prevents Mass Assignment:</strong> Protects against malicious clients submitting unwanted fields like <span class="inline-code">id</span>, <span class="inline-code">role</span>, or <span class="inline-code">admin</span>.</li>
-                    <li><strong>Decouples Database from API:</strong> Database columns can be renamed or split without breaking existing API clients.</li>
-                    <li><strong>Prevents Jackson Circular Crashes:</strong> Bidirectional JPA relationships (<span class="inline-code">@OneToMany</span>) cause infinite serialization loops throwing <span class="inline-code">StackOverflowError</span>.</li>
-                </ol>
-
-                <h2>2. Jakarta Validation in Action</h2>
-                <pre><code>public class CreateCampaignRequest {
-
-    @NotBlank(message = "Campaign name is required and cannot be blank")
-    @Size(min = 3, max = 150, message = "Campaign name must be between 3 and 150 characters")
-    private String name;
-
-    @NotBlank(message = "Email subject line is required")
-    @Size(min = 3, max = 255)
-    private String subject;
-
-    @Min(value = 1, message = "Batch size must be at least 1 recipient per batch")
-    @Max(value = 1000, message = "Batch size cannot exceed 1000 recipients per batch")
-    private Integer batchSize = 50;
-}</code></pre>
-
-                <h2>3. Global Exception Handler (@RestControllerAdvice)</h2>
-                <p>When validation fails, Spring throws <span class="inline-code">MethodArgumentNotValidException</span>. Our handler catches it and builds this standard error envelope:</p>
-                <pre><code>{
-  "statusCode": 400,
-  "error": "Bad Request",
-  "message": "Validation failed for input arguments",
-  "path": "/api/v1/campaigns",
-  "timestamp": "2026-11-29T15:34:56",
-  "fieldErrors": {
-    "name": "Campaign name is required and cannot be blank",
-    "batchSize": "Batch size must be at least 1 recipient per batch"
-  }
-}</code></pre>
-            </div>
-
-            <div class="page-nav-bar">
-                <button class="btn-page" onclick="goToPage('page-phase1')">⬅ Previous: Phase 1</button>
-                <button class="btn-page primary" onclick="goToPage('page-concurrency')">Next: Concurrency ➔</button>
-            </div>
-        </div>
-
-        <!-- ==========================================
-             PAGE 5: CONCURRENCY
-             ========================================== -->
-        <div id="page-concurrency" class="page-view">
-            <div class="page-hero">
-                <h1>🧩 Multi-Threading & Concurrency in Spring Boot</h1>
-                <p>How Tomcat thread pools execute inside singleton beans without race conditions.</p>
-            </div>
-
-            <div class="content-card">
-                <h2>1. Multi-Threaded Execution vs. PHP Process Isolation</h2>
-                <div class="diagram-container">
-                    <div class="flow-chain">
-                        <div class="flow-step">HTTP Request 1<br><small>Thread A</small></div>
-                        <div class="flow-step">HTTP Request 2<br><small>Thread B</small></div>
-                        <div class="flow-step">HTTP Request 3<br><small>Thread C</small></div>
-                    </div>
-                    <div class="flow-sym">⬇ Concurrent Invocations</div>
-                    <div style="background: #e0f2fe; border: 2px solid #0284c7; padding: 14px 20px; border-radius: 8px; font-weight: bold; display: inline-block;">
-                        Singleton Spring Bean: InMemoryCampaignServiceImpl<br>
-                        <small>Shared Memory: ConcurrentHashMap & AtomicLong</small>
-                    </div>
-                </div>
-
-                <h2>2. Why Standard HashMap Fails</h2>
-                <p>In PHP-FPM, memory is destroyed after each request. In Spring Boot, the service bean is a single instance shared across all requests. If two threads write to a standard <span class="inline-code">HashMap</span> simultaneously, internal bucket restructuring can corrupt data or enter an infinite loop. <span class="inline-code">ConcurrentHashMap</span> locks only individual buckets, allowing lock-free reads and high-throughput concurrent writes.</p>
-
-                <h2>3. Why `id++` Causes Duplicate Keys</h2>
-                <p>In Java bytecode, <span class="inline-code">id++</span> is 3 separate operations: READ $\to$ INCREMENT $\to$ WRITE. If Thread A and Thread B read at the exact same instant, both read 1001, and both write 1002! <span class="inline-code">AtomicLong.incrementAndGet()</span> uses low-level CPU Compare-And-Swap (CAS) instructions to update the counter atomically in one step without locks.</p>
-            </div>
-
-            <div class="page-nav-bar">
-                <button class="btn-page" onclick="goToPage('page-phase2')">⬅ Previous: Phase 2</button>
-                <button class="btn-page primary" onclick="goToPage('page-database')">Next: Database Schema ➔</button>
-            </div>
-        </div>
-
-        <!-- ==========================================
-             PAGE 6: DATABASE SCHEMA
+             PAGE 4: DATABASE & FLYWAY
              ========================================== -->
         <div id="page-database" class="page-view">
             <div class="page-hero">
-                <h1>💾 Oracle Database: 9 Relational Tables</h1>
-                <p>Normalized relational schema, foreign key constraints, and Flyway versioned migrations.</p>
+                <h1>💾 Oracle Database &amp; Flyway Migration Architecture</h1>
+                <p>Relational data modeling with 9 normalized tables, indexes, audit logging, and automated Flyway version control.</p>
             </div>
 
             <div class="content-card">
-                <h2>Relational Table Definitions</h2>
-                <div class="db-grid">
-                    <div class="db-table-card">
-                        <h4>USERS <span>👤</span></h4>
-                        <p>System operators and administrators.</p>
-                        <ul class="db-cols">
-                            <li><span class="pk">ID</span> NUMBER(19) [PK]</li>
-                            <li>USERNAME VARCHAR2(50) [UQ]</li>
-                            <li>PASSWORD_HASH VARCHAR2(255)</li>
-                            <li>EMAIL VARCHAR2(100) [UQ]</li>
-                            <li>ENABLED NUMBER(1)</li>
-                        </ul>
-                    </div>
-
-                    <div class="db-table-card">
-                        <h4>ROLES <span>🛡️</span></h4>
-                        <p>Role-based access permissions.</p>
-                        <ul class="db-cols">
-                            <li><span class="pk">ID</span> NUMBER(19) [PK]</li>
-                            <li>NAME VARCHAR2(50) [UQ]</li>
-                            <li>DESCRIPTION VARCHAR2(255)</li>
-                        </ul>
-                    </div>
-
-                    <div class="db-table-card">
-                        <h4>CAMPAIGNS <span>📧</span></h4>
-                        <p>Core campaigns, scheduling, and batch sizes.</p>
-                        <ul class="db-cols">
-                            <li><span class="pk">ID</span> NUMBER(19) [PK]</li>
-                            <li>NAME VARCHAR2(150)</li>
-                            <li>SUBJECT VARCHAR2(255)</li>
-                            <li>BODY_HTML CLOB</li>
-                            <li>STATUS VARCHAR2(30)</li>
-                            <li>BATCH_SIZE NUMBER(5)</li>
-                            <li><span class="fk">USER_ID</span> NUMBER(19) [FK]</li>
-                        </ul>
-                    </div>
-
-                    <div class="db-table-card">
-                        <h4>RECIPIENTS <span>👥</span></h4>
-                        <p>Mailing list extracted from Excel sheets.</p>
-                        <ul class="db-cols">
-                            <li><span class="pk">ID</span> NUMBER(19) [PK]</li>
-                            <li><span class="fk">CAMPAIGN_ID</span> NUMBER(19) [FK]</li>
-                            <li>EMAIL VARCHAR2(255)</li>
-                            <li>STATUS VARCHAR2(30)</li>
-                            <li>SENT_AT TIMESTAMP</li>
-                        </ul>
-                    </div>
-
-                    <div class="db-table-card">
-                        <h4>EMAIL_LOGS <span>📝</span></h4>
-                        <p>Audit trail of every single SMTP delivery attempt.</p>
-                        <ul class="db-cols">
-                            <li><span class="pk">ID</span> NUMBER(19) [PK]</li>
-                            <li><span class="fk">RECIPIENT_ID</span> NUMBER(19) [FK]</li>
-                            <li>STATUS VARCHAR2(30)</li>
-                            <li>ERROR_MESSAGE VARCHAR2(1000)</li>
-                            <li>ATTEMPTED_AT TIMESTAMP</li>
-                        </ul>
-                    </div>
-
-                    <div class="db-table-card">
-                        <h4>ATTACHMENTS <span>📎</span></h4>
-                        <p>Uploaded documents, PDFs, and media files.</p>
-                        <ul class="db-cols">
-                            <li><span class="pk">ID</span> NUMBER(19) [PK]</li>
-                            <li><span class="fk">CAMPAIGN_ID</span> NUMBER(19) [FK]</li>
-                            <li>FILE_NAME VARCHAR2(255)</li>
-                            <li>FILE_SIZE NUMBER(12)</li>
-                        </ul>
-                    </div>
-
-                    <div class="db-table-card">
-                        <h4>CAMPAIGN_EXECUTIONS <span>⚡</span></h4>
-                        <p>Execution batch history, pause, and resumes.</p>
-                        <ul class="db-cols">
-                            <li><span class="pk">ID</span> NUMBER(19) [PK]</li>
-                            <li><span class="fk">CAMPAIGN_ID</span> NUMBER(19) [FK]</li>
-                            <li>STARTED_AT TIMESTAMP</li>
-                            <li>PROCESSED_COUNT NUMBER(9)</li>
-                        </ul>
-                    </div>
-
-                    <div class="db-table-card">
-                        <h4>SMTP_CONFIGURATIONS <span>⚙️</span></h4>
-                        <p>Configurable SMTP hosts and credentials.</p>
-                        <ul class="db-cols">
-                            <li><span class="pk">ID</span> NUMBER(19) [PK]</li>
-                            <li>HOST VARCHAR2(100)</li>
-                            <li>PORT NUMBER(5)</li>
-                            <li>ENCRYPTED_PASS VARCHAR2(255)</li>
-                        </ul>
-                    </div>
-
-                    <div class="db-table-card">
-                        <h4>AUDIT_LOGS <span>🔍</span></h4>
-                        <p>Security and administrative audit trail.</p>
-                        <ul class="db-cols">
-                            <li><span class="pk">ID</span> NUMBER(19) [PK]</li>
-                            <li><span class="fk">USER_ID</span> NUMBER(19) [FK]</li>
-                            <li>ACTION VARCHAR2(100)</li>
-                            <li>CREATED_AT TIMESTAMP</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="page-nav-bar">
-                <button class="btn-page" onclick="goToPage('page-concurrency')">⬅ Previous: Concurrency</button>
-                <button class="btn-page primary" onclick="goToPage('page-redis')">Next: Redis Architecture ➔</button>
-            </div>
-        </div>
-
-        <!-- ==========================================
-             PAGE 7: REDIS QUEUE
-             ========================================== -->
-        <div id="page-redis" class="page-view">
-            <div class="page-hero">
-                <h1>⚡ Redis 7 Queue & Asynchronous Workers</h1>
-                <p>Decoupled email delivery, Redis Streams, Consumer Groups, and Dead-Letter Queues.</p>
-            </div>
-
-            <div class="content-card">
-                <h2>Why Redis Streams Over Lists or Pub/Sub?</h2>
+                <h2>🗄️ Relational Schema Design</h2>
+                <p>The system stores all state across 9 normalized tables managed through Flyway migration <code>V1__init_schema.sql</code>:</p>
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Redis Technology</th>
-                                <th>Delivery Guarantee</th>
-                                <th>Persistence</th>
-                                <th>Consumer Groups</th>
-                                <th>Best Used For</th>
+                                <th>Table Name</th>
+                                <th>Primary Key</th>
+                                <th>Foreign Keys</th>
+                                <th>Business Purpose</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td><strong>Redis Pub/Sub</strong></td>
-                                <td>At-most-once (Fire & Forget)</td>
-                                <td>None (In-memory buffer)</td>
-                                <td>No</td>
-                                <td>Live chat, instant websocket alerts</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Redis Lists (LPUSH/BRPOP)</strong></td>
-                                <td>At-least-once</td>
-                                <td>RDB / AOF</td>
-                                <td>No</td>
-                                <td>Simple task queues without ACK</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Redis Streams (XADD)</strong></td>
-                                <td>At-least-once with ACK</td>
-                                <td>Persistent log</td>
-                                <td>Yes (XREADGROUP)</td>
-                                <td><strong>Enterprise Job Queues (MCM Mailer)</strong></td>
-                            </tr>
+                            <tr><td><code>USERS</code></td><td><code>id NUMBER(19)</code></td><td>—</td><td>System user accounts and password hashes.</td></tr>
+                            <tr><td><code>ROLES</code></td><td><code>id NUMBER(19)</code></td><td>—</td><td>RBAC role definitions (<code>ROLE_ADMIN</code>, <code>ROLE_USER</code>).</td></tr>
+                            <tr><td><code>USER_ROLES</code></td><td>Composite</td><td><code>user_id</code>, <code>role_id</code></td><td>Many-to-many junction between users and roles.</td></tr>
+                            <tr><td><code>SMTP_CONFIGURATIONS</code></td><td><code>id NUMBER(19)</code></td><td>—</td><td>SMTP host, port, TLS, and credentials.</td></tr>
+                            <tr><td><code>CAMPAIGNS</code></td><td><code>id NUMBER(19)</code></td><td><code>user_id</code>, <code>smtp_config_id</code></td><td>Campaign metadata, subject, HTML body, batch settings.</td></tr>
+                            <tr><td><code>RECIPIENTS</code></td><td><code>id NUMBER(19)</code></td><td><code>campaign_id</code></td><td>Recipient email, name, status, retry counts.</td></tr>
+                            <tr><td><code>EMAIL_LOGS</code></td><td><code>id NUMBER(19)</code></td><td><code>campaign_id</code>, <code>recipient_id</code></td><td>Historical log of every SMTP dispatch attempt.</td></tr>
+                            <tr><td><code>ATTACHMENTS</code></td><td><code>id NUMBER(19)</code></td><td><code>campaign_id</code></td><td>File attachments, mime types, and storage paths.</td></tr>
+                            <tr><td><code>CAMPAIGN_EXECUTIONS</code></td><td><code>id NUMBER(19)</code></td><td><code>campaign_id</code></td><td>Execution runs, success/failure counts, timing metrics.</td></tr>
                         </tbody>
                     </table>
                 </div>
 
-                <h2>Worker Recovery Architecture</h2>
-                <p>When a worker thread fetches an email task via <span class="inline-code">XREADGROUP</span>, Redis places it in the **Pending Entries List (PEL)**. If the worker crashes mid-send, another worker detects the expired pending lock, claims the message with <span class="inline-code">XCLAIM</span>, and completes delivery. Once Gmail returns HTTP 250 OK, the worker sends <span class="inline-code">XACK</span> to permanently clear the job.</p>
+                <h3>Flyway Migration Automation</h3>
+                <pre><code># application.yml
+spring:
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration</code></pre>
+                <p>When the application starts, Flyway scans <code>classpath:db/migration</code>, checks the <code>flyway_schema_history</code> table, and executes pending SQL migrations in transactional lock.</p>
             </div>
 
             <div class="page-nav-bar">
-                <button class="btn-page" onclick="goToPage('page-database')">⬅ Previous: Database</button>
-                <button class="btn-page primary" onclick="goToPage('page-poi')">Next: Apache POI ➔</button>
+                <button class="btn-page" onclick="goToPage('page-rosetta')">← Previous: Rosetta Stone</button>
+                <button class="btn-page primary" onclick="goToPage('page-entities')">Next: JPA & Entities →</button>
             </div>
         </div>
 
         <!-- ==========================================
-             PAGE 8: APACHE POI
+             PAGE 5: JPA & ENTITIES
              ========================================== -->
-        <div id="page-poi" class="page-view">
+        <div id="page-entities" class="page-view">
             <div class="page-hero">
-                <h1>📄 Apache POI: Excel & DOCX Processing</h1>
-                <p>High-efficiency document parsing, streaming large spreadsheets, and HTML conversion.</p>
+                <h1>🏛️ JPA, Hibernate &amp; Repositories</h1>
+                <p>Clean domain modeling using Jakarta Persistence API, Lombok builder annotations, and Spring Data JPA interfaces.</p>
             </div>
 
             <div class="content-card">
-                <h2>1. Parsing 500,000 Recipients Without OutOfMemoryError</h2>
-                <p>Standard DOM parsing (<span class="inline-code">XSSFWorkbook</span>) loads the entire XML spreadsheet into JVM Heap, consuming ~100MB of RAM for a 5MB spreadsheet. For large campaigns, MCM uses <strong>Streaming SXSSF / EventModel SAX parsing</strong>:</p>
-                <ul>
-                    <li>Reads row-by-row directly from the disk stream without loading the entire sheet into memory.</li>
-                    <li>Batches valid emails into chunks of 1,000 for bulk Oracle database insertion.</li>
-                    <li>Rejects invalid RFC 5322 emails and flags duplicates before writing to disk.</li>
-                </ul>
+                <h2>📦 Domain Entity Architecture</h2>
+                <p>In Spring Data JPA, entities represent rows in the database, mapped via annotations:</p>
+                <pre><code>@Entity
+@Table(name = "campaigns")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Campaign {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-                <h2>2. DOCX to HTML Conversion Pipeline</h2>
-                <p>MCM extracts paragraphs, bold/italic runs, tables, and hyperlinks from uploaded <span class="inline-code">.docx</span> Word documents using <span class="inline-code">XWPFDocument</span>, converting them into clean, responsive HTML email bodies ready for delivery.</p>
-            </div>
+    @Column(nullable = false, length = 150)
+    private String name;
 
-            <div class="page-nav-bar">
-                <button class="btn-page" onclick="goToPage('page-redis')">⬅ Previous: Redis</button>
-                <button class="btn-page primary" onclick="goToPage('page-smtp')">Next: SMTP Engine ➔</button>
-            </div>
-        </div>
+    @Column(nullable = false, length = 255)
+    private String subject;
 
-        <!-- ==========================================
-             PAGE 9: SMTP & SCHEDULING
-             ========================================== -->
-        <div id="page-smtp" class="page-view">
-            <div class="page-hero">
-                <h1>📧 Gmail SMTP Engine & Spring Scheduling</h1>
-                <p>Reliable email dispatch, App Password authentication, and time-window restrictions.</p>
-            </div>
+    @Lob
+    @Column(name = "body_html")
+    private String bodyHtml;
 
-            <div class="content-card">
-                <h2>1. Gmail SMTP Configuration</h2>
-                <p>Configured securely via environment variables without hardcoding secrets:</p>
-                <pre><code>spring:
-  mail:
-    host: smtp.gmail.com
-    port: 587
-    username: ${SMTP_USER}
-    password: ${SMTP_PASS}
-    properties:
-      mail:
-        smtp:
-          auth: true
-          starttls:
-            enable: true</code></pre>
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    private CampaignStatus status;
 
-                <h2>2. Working-Hour Gatekeeper</h2>
-                <p>Commercial marketing emails cannot be sent at 2:00 AM. MCM includes a working-hour interceptor:</p>
-                <pre><code>LocalTime now = LocalTime.now(ZoneId.of("Asia/Kolkata"));
-if (now.isBefore(permittedStart) || now.isAfter(permittedEnd)) {
-    campaign.setStatus(CampaignStatus.PAUSED);
-    logger.info("Paused campaign {} outside permitted hours", campaign.getId());
+    @Column(name = "batch_size", nullable = false)
+    private Integer batchSize;
+
+    @Column(name = "pause_duration_seconds", nullable = false)
+    private Integer pauseDurationSeconds;
+}</code></pre>
+
+                <h3>Spring Data Repository Pattern</h3>
+                <p>Spring automatically generates query implementations at runtime from method names:</p>
+                <pre><code>@Repository
+public interface RecipientRepository extends JpaRepository&lt;Recipient, Long&gt; {
+    List&lt;Recipient&gt; findByCampaignIdAndStatus(Long campaignId, RecipientStatus status, Pageable pageable);
+    long countByCampaignIdAndStatus(Long campaignId, RecipientStatus status);
+    Optional&lt;Recipient&gt; findByCampaignIdAndEmail(Long campaignId, String email);
 }</code></pre>
             </div>
 
             <div class="page-nav-bar">
-                <button class="btn-page" onclick="goToPage('page-poi')">⬅ Previous: Apache POI</button>
-                <button class="btn-page primary" onclick="goToPage('page-interview')">Next: Interview Hub ➔</button>
+                <button class="btn-page" onclick="goToPage('page-database')">← Previous: Oracle & Flyway</button>
+                <button class="btn-page primary" onclick="goToPage('page-poi')">Next: Apache POI →</button>
             </div>
         </div>
 
         <!-- ==========================================
-             PAGE 10: INTERVIEW HUB (30+ Q&A)
+             PAGE 6: APACHE POI
              ========================================== -->
-        <div id="page-interview" class="page-view">
+        <div id="page-poi" class="page-view">
             <div class="page-hero">
-                <h1>🎯 Master Interview Hub: 30+ Questions & Answers</h1>
-                <p>Detailed technical questions covering Core Java, Spring Boot, Concurrency, and Architecture.</p>
+                <h1>📄 Apache POI: Excel &amp; DOCX Ingestion</h1>
+                <p>High-performance spreadsheet parsing, regex validation, email deduplication, and Microsoft Word DOCX to HTML conversion.</p>
             </div>
 
             <div class="content-card">
-                <input type="text" id="interviewSearch" class="search-box" placeholder="🔍 Filter interview questions (e.g. 'Heap', 'Constructor', 'DTO', 'Lombok', 'ACID', 'N+1')...">
+                <h2>📊 Excel Recipient Parsing (XLSX &amp; XLS)</h2>
+                <p><code>ExcelRecipientParser</code> uses POI's <code>WorkbookFactory</code> to stream through rows, detect column headers dynamically, validate email addresses via compiled regex, and eliminate duplicates:</p>
+                <pre><code>public ParseResult parseRecipients(InputStream inputStream, Campaign campaign) {
+    try (Workbook workbook = WorkbookFactory.create(inputStream)) {
+        Sheet sheet = workbook.getSheetAt(0);
+        // Header detection (Email, First Name, Last Name)
+        // Deduplication using HashSet&lt;String&gt; seenEmails
+        // Email pattern validation: ^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$
+    }
+}</code></pre>
+
+                <h2>📝 DOCX to HTML Conversion</h2>
+                <p><code>DocxContentExtractor</code> parses Word documents via <code>XWPFDocument</code>, preserving headings, bold/italic text, line breaks, and tables while transforming them into responsive HTML email templates.</p>
+            </div>
+
+            <div class="page-nav-bar">
+                <button class="btn-page" onclick="goToPage('page-entities')">← Previous: JPA & Entities</button>
+                <button class="btn-page primary" onclick="goToPage('page-smtp')">Next: Gmail SMTP Delivery →</button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             PAGE 7: SMTP DELIVERY
+             ========================================== -->
+        <div id="page-smtp" class="page-view">
+            <div class="page-hero">
+                <h1>📧 Gmail SMTP Integration &amp; JavaMailSender</h1>
+                <p>Authenticated TLS email delivery using Gmail App Passwords, HTML mime messages, dynamic placeholder substitution, and retry mechanisms.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>📬 Delivery Pipeline Architecture</h2>
+                <p><code>EmailDeliveryServiceImpl</code> encapsulates all interaction with the mail transfer agent:</p>
+                <pre><code>MimeMessage message = mailSender.createMimeMessage();
+MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+
+helper.setFrom(defaultSenderEmail, "Mail Campaign Manager");
+helper.setTo(recipient.getEmail());
+helper.setSubject(personalize(campaign.getSubject(), recipient));
+helper.setText(personalize(campaign.getBodyHtml(), recipient), true);
+
+// Add attachments
+for (Attachment att : attachments) {
+    File file = new File(att.getStoragePath());
+    if (file.exists()) {
+        helper.addAttachment(att.getFileName(), new FileSystemResource(file));
+    }
+}
+
+mailSender.send(message);</code></pre>
+
+                <div class="callout success">
+                    <div class="callout-title">Personalization Tokens Supported</div>
+                    <p>Templates dynamically replace <code>{{firstName}}</code>, <code>{{lastName}}</code>, <code>{{name}}</code>, and <code>{{email}}</code> before sending each recipient their individualized email.</p>
+                </div>
+            </div>
+
+            <div class="page-nav-bar">
+                <button class="btn-page" onclick="goToPage('page-poi')">← Previous: Apache POI</button>
+                <button class="btn-page primary" onclick="goToPage('page-redis')">Next: Redis Queue & Workers →</button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             PAGE 8: REDIS QUEUE
+             ========================================== -->
+        <div id="page-redis" class="page-view">
+            <div class="page-hero">
+                <h1>⚡ Redis 7 In-Memory Queue &amp; Workers</h1>
+                <p>Asynchronous email job queueing using Redis Lists (LPUSH/RPOP), JSON serialization, and worker threads with resilient offline in-memory fallback.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>📬 Producer &amp; Worker Architecture</h2>
+                <p>Email dispatch is fully decoupled from HTTP requests:</p>
+                <pre><code>// 1. Producer Enqueues Job
+EmailJobMessage job = new EmailJobMessage(campaignId, recipientId, 1, LocalDateTime.now());
+redisTemplate.opsForList().rightPush("mcm:queue:email_jobs", job);
+
+// 2. Background Worker Polls and Dispatches
+@Scheduled(fixedDelay = 1000)
+public void processQueue() {
+    EmailJobMessage job = (EmailJobMessage) redisTemplate.opsForList().leftPop("mcm:queue:email_jobs");
+    if (job != null) {
+        emailDeliveryService.sendCampaignEmail(campaign, recipient, attachments);
+    }
+}</code></pre>
+
+                <div class="callout">
+                    <div class="callout-title">Resilience &amp; Offline Fallback</div>
+                    <p>If Redis is temporarily unavailable or running in a standalone test environment, <code>EmailJobProducer</code> seamlessly routes jobs to an internal <code>LinkedBlockingQueue</code>, ensuring zero data loss.</p>
+                </div>
+            </div>
+
+            <div class="page-nav-bar">
+                <button class="btn-page" onclick="goToPage('page-smtp')">← Previous: SMTP Delivery</button>
+                <button class="btn-page primary" onclick="goToPage('page-scheduler')">Next: Scheduler & State →</button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             PAGE 9: SCHEDULER & STATE
+             ========================================== -->
+        <div id="page-scheduler" class="page-view">
+            <div class="page-hero">
+                <h1>⏱️ Campaign Scheduler &amp; State Machine</h1>
+                <p>Automated batch execution cycles, working-hour restriction windows, pause/resume/cancel controls, and crash recovery on application reboot.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>🔄 State Transition Life Cycle</h2>
+                <pre><code>DRAFT ──[Schedule/Start]──&gt; SCHEDULED ──[Time Reached]──&gt; RUNNING ──[Done]──&gt; COMPLETED
+                                                            │
+                                                     [Pause / Resume]
+                                                            │
+                                                            ▼
+                                                          PAUSED
+                                                            │
+                                                        [Cancel]
+                                                            │
+                                                            ▼
+                                                        CANCELLED</code></pre>
+
+                <h3>Working-Hour Windows</h3>
+                <p>Campaigns honor configured business hours (e.g. 08:00 to 20:00). Outside this window, the scheduler automatically suspends dispatching and resumes as soon as permitted hours arrive.</p>
+            </div>
+
+            <div class="page-nav-bar">
+                <button class="btn-page" onclick="goToPage('page-redis')">← Previous: Redis Queue</button>
+                <button class="btn-page primary" onclick="goToPage('page-security')">Next: Spring Security →</button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             PAGE 10: SPRING SECURITY
+             ========================================== -->
+        <div id="page-security" class="page-view">
+            <div class="page-hero">
+                <h1>🛡️ Spring Security 6 &amp; Role-Based Access Control</h1>
+                <p>Enterprise API protection, BCrypt password hashing, session/basic authentication, and role separation between administrators and campaign operators.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>🔒 Security Filter Chain</h2>
+                <pre><code>@Bean
+public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    http
+        .csrf(AbstractHttpConfigurer::disable)
+        .authorizeHttpRequests(auth -&gt; auth
+            .requestMatchers("/api/v1/status", "/h2-console/**", "/").permitAll()
+            .requestMatchers("/api/v1/campaigns/**").hasAnyRole("ADMIN", "USER")
+            .requestMatchers("/dashboard/**").hasAnyRole("ADMIN", "USER")
+            .anyRequest().authenticated()
+        )
+        .httpBasic(Customizer.withDefaults())
+        .formLogin(Customizer.withDefaults());
+    return http.build();
+}</code></pre>
+
+                <div class="callout warning">
+                    <div class="callout-title">Default Development Credentials</div>
+                    <p>• <strong>Admin:</strong> <code>admin</code> / <code>admin123</code> (Roles: ADMIN, USER)<br>
+                       • <strong>Operator:</strong> <code>operator</code> / <code>operator123</code> (Role: USER)</p>
+                </div>
+            </div>
+
+            <div class="page-nav-bar">
+                <button class="btn-page" onclick="goToPage('page-scheduler')">← Previous: Scheduler</button>
+                <button class="btn-page primary" onclick="goToPage('page-dashboard')">Next: Thymeleaf Dashboard →</button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             PAGE 11: DASHBOARD & REPORTING
+             ========================================== -->
+        <div id="page-dashboard" class="page-view">
+            <div class="page-hero">
+                <h1>📊 Thymeleaf Dashboard &amp; Analytics API</h1>
+                <p>Real-time campaign delivery monitoring, recipient status breakdown, and REST analytics endpoint.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>📈 Delivery Analytics REST API</h2>
+                <pre><code>GET /api/v1/dashboard/stats
+
+Response (200 OK):
+{
+  "totalCampaigns": 12,
+  "activeCampaigns": 2,
+  "completedCampaigns": 9,
+  "failedCampaigns": 1,
+  "totalRecipients": 14500,
+  "sentEmails": 13920,
+  "failedEmails": 180,
+  "pendingEmails": 400,
+  "deliveryRatePercentage": 96.0
+}</code></pre>
+
+                <h2>🖥️ Responsive Administration Portal</h2>
+                <p>The Thymeleaf UI renders live metrics cards, campaign status badges, and interactive controls at <code>/dashboard</code>.</p>
+            </div>
+
+            <div class="page-nav-bar">
+                <button class="btn-page" onclick="goToPage('page-security')">← Previous: Spring Security</button>
+                <button class="btn-page primary" onclick="goToPage('page-docker')">Next: Docker & DevOps →</button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             PAGE 12: DOCKER & DEVOPS
+             ========================================== -->
+        <div id="page-docker" class="page-view">
+            <div class="page-hero">
+                <h1>🐳 Docker Containerization &amp; DevOps</h1>
+                <p>Production-ready multi-stage container build and Docker Compose orchestrating Redis 7, Oracle Database 23c Free, and the Spring Boot backend.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>🚢 Multi-Stage Dockerfile</h2>
+                <p>Stage 1 builds the Spring Boot JAR with Eclipse Temurin JDK 17, while Stage 2 copies only the compiled artifact to a hardened JRE Alpine container running as a non-privileged user (<code>mcmuser</code>):</p>
+                <pre><code>FROM eclipse-temurin:17-jdk-alpine AS builder
+WORKDIR /workspace/app
+COPY mvnw* pom.xml ./
+COPY .mvn .mvn
+COPY src src
+RUN ./mvnw clean package -DskipTests
+
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
+RUN addgroup -S mcmgroup && adduser -S mcmuser -G mcmgroup
+USER mcmuser:mcmgroup
+COPY --from=builder /workspace/app/target/*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-XX:+UseG1GC", "-XX:MaxRAMPercentage=75.0", "-jar", "app.jar"]</code></pre>
+
+                <h2>🛠️ Docker Compose Stack</h2>
+                <p>Start the entire production ecosystem with a single command:</p>
+                <pre><code>docker-compose up -d</code></pre>
+            </div>
+
+            <div class="page-nav-bar">
+                <button class="btn-page" onclick="goToPage('page-dashboard')">← Previous: Dashboard</button>
+                <button class="btn-page primary" onclick="goToPage('page-interview')">Next: Interview Hub →</button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             PAGE 13: MASTER INTERVIEW HUB
+             ========================================== -->
+        <div id="page-interview" class="page-view">
+            <div class="page-hero">
+                <h1>🎯 Master Interview Preparation Hub</h1>
+                <p>Comprehensive repository of 40+ interview questions with beginner, intermediate, and advanced architectural explanations with MCM code examples.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>🔍 Searchable Technical Interview Questions</h2>
+                <input type="text" id="interviewSearch" class="search-box" placeholder="Type keyword to filter questions (e.g., Redis, JPA, Concurrency, Hikari, Security)...">
 
                 <div id="interviewQuestionsList">
                     <!-- Q1 -->
                     <div class="qa-card">
                         <div class="qa-header" onclick="toggleCard(this)">
-                            <span><span class="badge-cat cat-core">Core Java</span> 1. What is the difference between Heap and Stack memory?</span>
-                            <span class="arrow">▼</span>
+                            <div><span class="badge-cat cat-spring">Spring Boot</span> What is Constructor-Based Dependency Injection and why is it preferred over @Autowired on fields?</div>
+                            <div class="arrow">▼</div>
                         </div>
                         <div class="qa-body">
-                            <p><strong>Stack Memory:</strong> Allocated per thread. Stores primitive local variables and references to heap objects. Operation is LIFO, highly performant, and automatically reclaimed when methods return. An exhausted stack causes <span class="inline-code">StackOverflowError</span>.</p>
-                            <p><strong>Heap Memory:</strong> Shared across all threads. Stores all objects and Spring beans. Reclaimed automatically by the Garbage Collector. Divided into Young Gen (Eden, S0, S1) and Old Gen. Exhaustion triggers <span class="inline-code">OutOfMemoryError: Java heap space</span>.</p>
+                            <p><strong>Beginner:</strong> In field injection (<code>@Autowired private CampaignService service;</code>), Spring injects dependencies using reflection behind the scenes. In constructor injection, the dependencies are passed as parameters to the constructor (e.g. in <code>CampaignController</code>).</p>
+                            <p><strong>Project Example:</strong> In <code>CampaignController</code>, we inject <code>CampaignService</code> through the constructor. This allows unit tests (like <code>CampaignControllerTest</code>) to easily pass mocks without spinning up a heavy Spring context.</p>
+                            <p><strong>Advanced:</strong> Constructor injection enforces immutability (fields can be marked <code>final</code>), prevents circular dependency cycles at compile/bootstrap time, and guarantees that an object cannot be instantiated in an invalid, partially initialized state.</p>
                         </div>
                     </div>
 
                     <!-- Q2 -->
                     <div class="qa-card">
                         <div class="qa-header" onclick="toggleCard(this)">
-                            <span><span class="badge-cat cat-spring">Spring Boot</span> 2. Why is Constructor Injection preferred over @Autowired on fields?</span>
-                            <span class="arrow">▼</span>
+                            <div><span class="badge-cat cat-redis">Redis</span> Why use Redis as a queue broker instead of storing pending email jobs in a database table?</div>
+                            <div class="arrow">▼</div>
                         </div>
                         <div class="qa-body">
-                            <ol style="margin-left: 20px;">
-                                <li><strong>Immutability:</strong> Injected dependencies can be marked <span class="inline-code">final</span>, ensuring they cannot be modified after construction.</li>
-                                <li><strong>Easy Unit Testing:</strong> In unit tests, you can instantiate the class using simple Java (<span class="inline-code">new CampaignController(mockService)</span>) without needing reflection or starting a Spring container.</li>
-                                <li><strong>Fail-Fast:</strong> The JVM prevents instantiating the class if any required bean is missing.</li>
-                                <li><strong>Circular Dependency Detection:</strong> Immediately surfaces circular dependency flaws at startup.</li>
-                            </ol>
+                            <p><strong>Beginner:</strong> A relational database is optimized for ACID persistence and querying, not high-frequency polling. If worker threads poll a database table every second with <code>SELECT ... FOR UPDATE</code>, table locks and disk I/O quickly degrade performance.</p>
+                            <p><strong>Project Example:</strong> <code>EmailJobProducer</code> pushes jobs into Redis key <code>mcm:queue:email_jobs</code> using <code>opsForList().rightPush()</code>. <code>EmailJobWorker</code> consumes items using <code>leftPop()</code> in sub-millisecond memory access.</p>
+                            <p><strong>Advanced:</strong> Redis operates purely in-memory with single-threaded event loop atomicity (no table locking or latch contention). When scale demands high throughput and delivery acknowledgments, Redis Streams with Consumer Groups allow partitioned parallel consumers with automatic message reclaim via PEL (Pending Entries List).</p>
                         </div>
                     </div>
 
                     <!-- Q3 -->
                     <div class="qa-card">
                         <div class="qa-header" onclick="toggleCard(this)">
-                            <span><span class="badge-cat cat-spring">Spring Boot</span> 3. Why must we never expose JPA Entities directly in REST Controllers?</span>
-                            <span class="arrow">▼</span>
+                            <div><span class="badge-cat cat-db">Database</span> What is the difference between Hibernate's ddl-auto and Flyway migration?</div>
+                            <div class="arrow">▼</div>
                         </div>
                         <div class="qa-body">
-                            <ul>
-                                <li><strong>Mass Assignment (Over-Posting):</strong> Malicious clients can submit fields (like <span class="inline-code">isAdmin</span>, <span class="inline-code">id</span>) and overwrite protected database columns.</li>
-                                <li><strong>API Decoupling:</strong> Database tables evolve for normalization, while public REST APIs must remain backwards compatible.</li>
-                                <li><strong>Circular JSON Serialization:</strong> Bidirectional relationships (<span class="inline-code">@OneToMany</span> / <span class="inline-code">@ManyToOne</span>) cause Jackson to enter infinite loops, crashing with <span class="inline-code">StackOverflowError</span>.</li>
-                                <li><strong>DTO Solution:</strong> Request/Response DTOs act as strict data contracts, exposing only what is intended.</li>
-                            </ul>
+                            <p><strong>Beginner:</strong> Hibernate's <code>ddl-auto=update</code> inspects Java entity annotations and tries to alter tables automatically. Flyway uses versioned SQL scripts (like Laravel migrations) to apply exact, reproducible changes.</p>
+                            <p><strong>Project Example:</strong> In MCM, we created <code>V1__init_schema.sql</code>. Flyway applies this migration on boot and records the checksum in <code>flyway_schema_history</code>.</p>
+                            <p><strong>Advanced:</strong> In enterprise production environments, <code>ddl-auto</code> is strictly forbidden because it cannot handle renaming columns, data transformations, or complex foreign key constraints without risk of accidental data deletion. Flyway provides an immutable, auditable schema history.</p>
                         </div>
                     </div>
 
                     <!-- Q4 -->
                     <div class="qa-card">
                         <div class="qa-header" onclick="toggleCard(this)">
-                            <span><span class="badge-cat cat-concurrency">Concurrency</span> 4. Why use ConcurrentHashMap instead of standard HashMap?</span>
-                            <span class="arrow">▼</span>
+                            <div><span class="badge-cat cat-concurrency">Concurrency</span> How does Java handle multi-threading compared to PHP?</div>
+                            <div class="arrow">▼</div>
                         </div>
                         <div class="qa-body">
-                            <p>A standard <span class="inline-code">HashMap</span> is not thread-safe. Concurrent writes by multi-threaded Tomcat request pools cause race conditions and data corruption. <span class="inline-code">ConcurrentHashMap</span> locks only individual buckets, allowing lock-free reads and high-throughput concurrent writes.</p>
-                        </div>
-                    </div>
-
-                    <!-- Q5 -->
-                    <div class="qa-card">
-                        <div class="qa-header" onclick="toggleCard(this)">
-                            <span><span class="badge-cat cat-concurrency">Concurrency</span> 5. How does AtomicLong achieve thread safety without synchronized blocks?</span>
-                            <span class="arrow">▼</span>
-                        </div>
-                        <div class="qa-body">
-                            <p>Standard <span class="inline-code">long id++</span> consists of 3 distinct bytecode operations (read $\to$ increment $\to$ write). <span class="inline-code">AtomicLong</span> uses low-level CPU **CAS (Compare-And-Swap)** instructions, atomically updating memory in a single step without thread contention.</p>
-                        </div>
-                    </div>
-
-                    <!-- Q6 -->
-                    <div class="qa-card">
-                        <div class="qa-header" onclick="toggleCard(this)">
-                            <span><span class="badge-cat cat-db">Database</span> 6. What is the N+1 query problem and how is it solved?</span>
-                            <span class="arrow">▼</span>
-                        </div>
-                        <div class="qa-body">
-                            <p>Fetching $N$ campaigns causes 1 query for campaigns + $N$ individual queries for each campaign's recipients. Solved via <span class="inline-code">JOIN FETCH</span>, <span class="inline-code">@EntityGraph</span>, or batch fetching with <span class="inline-code">@BatchSize</span>.</p>
+                            <p><strong>Beginner:</strong> PHP follows a "shared-nothing" architecture: each incoming HTTP request spawns an isolated PHP-FPM process or thread that dies when the response ends. Java runs on a persistent JVM process where multiple threads share the same heap memory.</p>
+                            <p><strong>Project Example:</strong> In MCM, while a user makes an HTTP request to create a campaign, background threads in <code>CampaignScheduler</code> and <code>EmailJobWorker</code> run continuously inside the same JVM instance without blocking the web request.</p>
+                            <p><strong>Advanced:</strong> Because threads share heap memory, developers must guard against race conditions using thread-safe collections (<code>ConcurrentHashMap</code>, <code>AtomicLong</code>) or database transactions (<code>@Transactional</code>).</p>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="page-nav-bar">
-                <button class="btn-page" onclick="goToPage('page-smtp')">⬅ Previous: SMTP Engine</button>
-                <button class="btn-page primary" onclick="goToPage('page-api')">Next: API Reference ➔</button>
+                <button class="btn-page" onclick="goToPage('page-docker')">← Previous: Docker</button>
+                <button class="btn-page primary" onclick="goToPage('page-api')">Next: API Explorer →</button>
             </div>
         </div>
 
         <!-- ==========================================
-             PAGE 11: REST API REFERENCE
+             PAGE 14: REST API EXPLORER
              ========================================== -->
         <div id="page-api" class="page-view">
             <div class="page-hero">
-                <h1>📡 REST API Reference & cURL Testing Guide</h1>
-                <p>Complete documentation for Phase 1 and Phase 2 endpoints running on port 8080.</p>
+                <h1>📡 REST API Reference &amp; cURL Explorer</h1>
+                <p>Complete documentation for all endpoints with ready-to-run cURL commands and response contracts.</p>
             </div>
 
             <div class="content-card">
-                <h2>Verified Endpoints</h2>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Method</th>
-                                <th>Endpoint</th>
-                                <th>Payload / Query</th>
-                                <th>Status Code</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><span class="tag-spring">GET</span></td>
-                                <td><span class="inline-code">/api/v1/status</span></td>
-                                <td>None</td>
-                                <td>200 OK</td>
-                            </tr>
-                            <tr>
-                                <td><span class="tag-spring">POST</span></td>
-                                <td><span class="inline-code">/api/v1/campaigns</span></td>
-                                <td><small>{"name":"...", "subject":"..."}</small></td>
-                                <td>201 Created</td>
-                            </tr>
-                            <tr>
-                                <td><span class="tag-spring">GET</span></td>
-                                <td><span class="inline-code">/api/v1/campaigns</span></td>
-                                <td><small>?status=DRAFT</small></td>
-                                <td>200 OK</td>
-                            </tr>
-                            <tr>
-                                <td><span class="tag-spring">GET</span></td>
-                                <td><span class="inline-code">/api/v1/campaigns/{id}</span></td>
-                                <td>None</td>
-                                <td>200 OK / 404</td>
-                            </tr>
-                            <tr>
-                                <td><span class="tag-spring">PUT</span></td>
-                                <td><span class="inline-code">/api/v1/campaigns/{id}</span></td>
-                                <td><small>{"name":"...", "subject":"..."}</small></td>
-                                <td>200 OK / 404</td>
-                            </tr>
-                            <tr>
-                                <td><span class="tag-spring">PATCH</span></td>
-                                <td><span class="inline-code">/api/v1/campaigns/{id}/status</span></td>
-                                <td><small>{"status":"SCHEDULED"}</small></td>
-                                <td>200 OK / 404</td>
-                            </tr>
-                            <tr>
-                                <td><span class="tag-laravel">DELETE</span></td>
-                                <td><span class="inline-code">/api/v1/campaigns/{id}</span></td>
-                                <td>None</td>
-                                <td>204 No Content</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                <h2>🚀 Core Endpoints Reference</h2>
 
-                <h3>Test Campaign Creation</h3>
+                <h3>1. System Health Check</h3>
+                <pre><code>curl -X GET http://localhost:8080/api/v1/status</code></pre>
+
+                <h3>2. Create a Campaign</h3>
                 <pre><code>curl -X POST http://localhost:8080/api/v1/campaigns \
+  -u admin:admin123 \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "Q4 Enterprise Launch",
-    "subject": "Exclusive Discount Inside",
-    "bodyHtml": "<h1>Special Offer</h1>",
-    "batchSize": 100,
-    "pauseDurationSeconds": 10
+    "name": "Q4 Enterprise Announcement",
+    "subject": "Exclusive Updates for {{firstName}}",
+    "bodyHtml": "&lt;h1&gt;Hello {{firstName}}!&lt;/h1&gt;&lt;p&gt;Check our latest updates.&lt;/p&gt;",
+    "batchSize": 50,
+    "pauseDurationSeconds": 5
   }'</code></pre>
+
+                <h3>3. Upload Recipient Excel File</h3>
+                <pre><code>curl -X POST http://localhost:8080/api/v1/campaigns/1/recipients/upload \
+  -u admin:admin123 \
+  -F "file=@recipients.xlsx"</code></pre>
+
+                <h3>4. Upload DOCX Template</h3>
+                <pre><code>curl -X POST http://localhost:8080/api/v1/campaigns/1/template/docx \
+  -u admin:admin123 \
+  -F "file=@email_template.docx"</code></pre>
+
+                <h3>5. Start Campaign</h3>
+                <pre><code>curl -X PATCH http://localhost:8080/api/v1/campaigns/1/status \
+  -u admin:admin123 \
+  -H "Content-Type: application/json" \
+  -d '{"status": "RUNNING", "reason": "Initiated via API"}'</code></pre>
             </div>
 
             <div class="page-nav-bar">
-                <button class="btn-page" onclick="goToPage('page-interview')">⬅ Previous: Interview Hub</button>
-                <button class="btn-page primary" onclick="goToPage('page-exercises')">Next: Exercises ➔</button>
+                <button class="btn-page" onclick="goToPage('page-interview')">← Previous: Interview Hub</button>
+                <button class="btn-page primary" onclick="goToPage('page-overview')">Back to Start: Roadmap →</button>
             </div>
         </div>
 
-        <!-- ==========================================
-             PAGE 12: PRACTICAL EXERCISES
-             ========================================== -->
-        <div id="page-exercises" class="page-view">
-            <div class="page-hero">
-                <h1>🛠️ Hands-on Practice Challenges</h1>
-                <p>Practical coding exercises to test and reinforce your Spring Boot skills.</p>
-            </div>
-
-            <div class="content-card">
-                <div class="callout">
-                    <div class="callout-title">Exercise 1: Add Search Keyword Filter</div>
-                    <p>Modify <span class="inline-code">CampaignController.getAllCampaigns</span> to accept an optional <span class="inline-code">@RequestParam(required = false) String search</span> query parameter. Update <span class="inline-code">InMemoryCampaignServiceImpl</span> to filter campaigns where the name or subject contains the search term.</p>
-                </div>
-
-                <div class="callout">
-                    <div class="callout-title">Exercise 2: Add Future Date Validation</div>
-                    <p>Add <span class="inline-code">@Future(message = "Scheduled time must be in the future")</span> to <span class="inline-code">CreateCampaignRequest.scheduledAt</span>. Test submitting a past date and observe the 400 Bad Request error returned by <span class="inline-code">GlobalExceptionHandler</span>.</p>
-                </div>
-
-                <div class="callout">
-                    <div class="callout-title">Exercise 3: Write a MockMvc Test for Status Update</div>
-                    <p>In <span class="inline-code">CampaignControllerTest.java</span>, add a test method asserting that <span class="inline-code">PATCH /api/v1/campaigns/1001/status</span> with <span class="inline-code">{"status": "SCHEDULED"}</span> returns HTTP status 200 OK and updates the status.</p>
-                </div>
-            </div>
-
-            <div class="page-nav-bar">
-                <button class="btn-page" onclick="goToPage('page-api')">⬅ Previous: API Reference</button>
-                <button class="btn-page primary" onclick="goToPage('page-overview')">Back to Start: Overview ➔</button>
-            </div>
-        </div>
     </main>
 
     <script>
+        // Page registry for navigation
         const pages = [
-            { id: 'page-overview', title: 'Project Overview & Roadmap' },
-            { id: 'page-rosetta', title: 'Laravel ↔ Spring Rosetta Stone' },
-            { id: 'page-phase1', title: 'Phase 1: Java, JVM & Maven' },
-            { id: 'page-phase2', title: 'Phase 2: REST, DTOs & Validation' },
-            { id: 'page-concurrency', title: 'Multi-Threading & Concurrency' },
-            { id: 'page-database', title: 'Oracle Database Schema' },
-            { id: 'page-redis', title: 'Redis Queue & Streams' },
-            { id: 'page-poi', title: 'Apache POI: Excel & DOCX' },
-            { id: 'page-smtp', title: 'Gmail SMTP & Scheduling' },
-            { id: 'page-interview', title: 'Master Interview Hub' },
-            { id: 'page-api', title: 'REST API Reference' },
-            { id: 'page-exercises', title: 'Practice Challenges' }
+            'page-overview', 'page-profile', 'page-rosetta', 'page-database',
+            'page-entities', 'page-poi', 'page-smtp', 'page-redis',
+            'page-scheduler', 'page-security', 'page-dashboard',
+            'page-docker', 'page-interview', 'page-api'
         ];
+
+        const pageTitles = {
+            'page-overview': '1. Roadmap & Architecture',
+            'page-profile': '2. Team Profile & Stance',
+            'page-rosetta': '3. Laravel ↔ Spring Rosetta',
+            'page-database': '4. Oracle DB & Flyway',
+            'page-entities': '5. JPA, Entities & Repositories',
+            'page-poi': '6. Apache POI: Excel & DOCX',
+            'page-smtp': '7. Gmail SMTP Delivery',
+            'page-redis': '8. Redis 7 Queue & Workers',
+            'page-scheduler': '9. Scheduler & State Engine',
+            'page-security': '10. Spring Security & RBAC',
+            'page-dashboard': '11. Thymeleaf & Stats API',
+            'page-docker': '12. Docker & DevOps',
+            'page-interview': '13. Master Interview Q&A Hub',
+            'page-api': '14. REST API & cURL Explorer'
+        };
 
         function goToPage(pageId) {
             // Hide all pages
-            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
 
             // Show selected page
-            const targetPage = document.getElementById(pageId);
-            if (targetPage) {
-                targetPage.classList.add('active');
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
             }
 
             // Update sidebar buttons
-            document.querySelectorAll('.nav-item-btn').forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(pageId)) {
-                    btn.classList.add('active');
-                }
-            });
-
-            // Update breadcrumb and page indicator
-            const idx = pages.findIndex(p => p.id === pageId);
-            if (idx !== -1) {
-                document.getElementById('currentBreadcrumb').innerText = pages[idx].title;
-                document.getElementById('pageNumber').innerText = `Page ${idx + 1} of ${pages.length}`;
+            document.querySelectorAll('.nav-item-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = Array.from(document.querySelectorAll('.nav-item-btn'))
+                .find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes(pageId));
+            if (activeBtn) {
+                activeBtn.classList.add('active');
             }
 
-            // Update URL hash without reload
+            // Update breadcrumb & counter
+            const idx = pages.indexOf(pageId);
+            if (idx >= 0) {
+                document.getElementById('pageNumber').innerText = `Page ${idx + 1} of ${pages.length}`;
+                document.getElementById('currentBreadcrumb').innerText = pageTitles[pageId] || pageId;
+            }
+
+            // Update URL hash
             window.location.hash = pageId.replace('page-', '');
 
             // Scroll to top

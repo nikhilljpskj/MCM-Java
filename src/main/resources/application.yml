@@ -1,28 +1,102 @@
-# ==============================================================================
-# Mail Campaign Manager (MCM) - Application Configuration
-# ==============================================================================
-# In Spring Boot, application.yml (or application.properties) acts as the central
-# configuration hub, analogous to Laravel's config/*.php and .env files.
-# ==============================================================================
-
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
   servlet:
     context-path: /
 
 spring:
   application:
     name: mail-campaign-manager
-  
-  # Jackson JSON serialization settings
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+
+  # JSON Serialization
   jackson:
     serialization:
       indent-output: true
       write-dates-as-timestamps: false
 
-# Custom application metadata exposed via status endpoints
+  # Datasource Configuration
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:mcm_db;DB_CLOSE_DELAY=-1;MODE=Oracle;DEFAULT_NULL_ORDERING=HIGH}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+    username: ${DB_USER:mcm_admin}
+    password: ${DB_PASS:mcm_password}
+    hikari:
+      pool-name: MCM-HikariCP
+      maximum-pool-size: 15
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+      max-lifetime: 1200000
+
+  # JPA & Hibernate Settings
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+
+  # Flyway Migrations
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+  # Redis Configuration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 5000ms
+
+    # Gmail SMTP Configuration
+    mail:
+      host: ${SMTP_HOST:smtp.gmail.com}
+      port: ${SMTP_PORT:587}
+      username: ${SMTP_USER:mail.mails4mail@gmail.com}
+      password: ${SMTP_PASS:ltud tkfj ufao fron}
+      properties:
+        mail:
+          smtp:
+            auth: true
+            starttls:
+              enable: true
+              required: true
+            connectiontimeout: 5000
+            timeout: 5000
+            writetimeout: 5000
+
+    # Thymeleaf Configuration
+    thymeleaf:
+      cache: false
+      prefix: classpath:/templates/
+      suffix: .html
+      mode: HTML
+
+# Custom Application Properties
 app:
   name: "Mail Campaign Manager (MCM)"
   version: "1.0.0-SNAPSHOT"
   description: "Enterprise Java Spring Boot Mail Campaign Manager"
-  environment: "development"
+  environment: ${APP_ENV:development}
+  mail:
+    from: ${SMTP_USER:mail.mails4mail@gmail.com}
+    from-name: "MCM Mail Delivery Service"
+    max-retry-attempts: 3
+    retry-delay-ms: 2000
+  scheduler:
+    cron: "0 * * * * *" # Every minute
+    batch-size-default: 50
+    pause-seconds-default: 5
+    permitted-hours:
+      start: "08:00"
+      end: "20:00"
+      timezone: "Asia/Kolkata"
