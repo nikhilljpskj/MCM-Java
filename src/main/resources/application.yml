@@ -1,0 +1,28 @@
+# ==============================================================================
+# Mail Campaign Manager (MCM) - Application Configuration
+# ==============================================================================
+# In Spring Boot, application.yml (or application.properties) acts as the central
+# configuration hub, analogous to Laravel's config/*.php and .env files.
+# ==============================================================================
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: mail-campaign-manager
+  
+  # Jackson JSON serialization settings
+  jackson:
+    serialization:
+      indent-output: true
+      write-dates-as-timestamps: false
+
+# Custom application metadata exposed via status endpoints
+app:
+  name: "Mail Campaign Manager (MCM)"
+  version: "1.0.0-SNAPSHOT"
+  description: "Enterprise Java Spring Boot Mail Campaign Manager"
+  environment: "development"
