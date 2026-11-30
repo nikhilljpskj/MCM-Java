@@ -626,6 +626,80 @@
         .cat-db { background: #ede9fe; color: #6b21a8; }
         .cat-redis { background: #ffe4e6; color: #be123c; }
 
+        /* File Download Cards */
+        .file-download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .file-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            padding: 22px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .file-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .file-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .file-icon.excel { background: #dcfce7; color: #15803d; }
+        .file-icon.word { background: #dbeafe; color: #1e40af; }
+
+        .file-card-title h3 {
+            font-size: 1.05rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .file-card-title span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 14px;
+            transition: background 0.2s;
+        }
+
+        .download-btn:hover {
+            background: var(--primary-dark);
+        }
+
         /* Mobile Overlay */
         .overlay {
             display: none;
@@ -698,7 +772,7 @@
         <ul class="nav-list">
             <li><button class="nav-item-btn" onclick="goToPage('page-database')">💾 4. Oracle DB & Flyway Migrations</button></li>
             <li><button class="nav-item-btn" onclick="goToPage('page-entities')">🏛️ 5. JPA, Entities & Repositories</button></li>
-            <li><button class="nav-item-btn" onclick="goToPage('page-poi')">📄 6. Apache POI: Excel & DOCX</button></li>
+            <li><button class="nav-item-btn" onclick="goToPage('page-poi')">📄 6. Apache POI &amp; Sample Files <span class="badge-step" style="background:#2563eb">XLSX/DOCX</span></button></li>
         </ul>
 
         <div class="nav-cat">Queue, Worker & Delivery</div>
@@ -776,6 +850,16 @@
                             <tr><td>Phase 20</td><td>Docker Multi-Stage &amp; DevOps Orchestration</td><td>Docker, Docker Compose</td><td><span class="badge-cat cat-spring">COMPLETE</span></td></tr>
                         </tbody>
                     </table>
+                </div>
+
+                <div class="callout success" style="margin-top: 24px;">
+                    <div class="callout-title">📂 Pre-built Executable Test Files Ready in /samples</div>
+                    <p style="margin-bottom: 8px;">Executable sample files conforming to MCM's parsing engine are available for testing:</p>
+                    <p style="margin-bottom: 12px;">
+                        • <strong>Recipients Excel:</strong> <a href="samples/recipients_sample.xlsx" download style="color:#15803d; font-weight:700;">recipients_sample.xlsx</a> (12 verified rows, column headers &amp; test emails)<br>
+                        • <strong>DOCX Email Template:</strong> <a href="samples/campaign_template_sample.docx" download style="color:#15803d; font-weight:700;">campaign_template_sample.docx</a> (Headings, bold/italic styles, comparison table &amp; tokens)
+                    </p>
+                    <button class="btn-page primary" style="padding: 6px 16px; font-size: 0.84rem;" onclick="goToPage('page-poi')">Go to Page 6 to inspect columns, preview templates &amp; run live upload →</button>
                 </div>
             </div>
 
@@ -1049,16 +1133,108 @@ public interface RecipientRepository extends JpaRepository&lt;Recipient, Long&gt
         </div>
 
         <!-- ==========================================
-             PAGE 6: APACHE POI
+             PAGE 6: APACHE POI & SAMPLE FILES
              ========================================== -->
         <div id="page-poi" class="page-view">
             <div class="page-hero">
-                <h1>📄 Apache POI: Excel &amp; DOCX Ingestion</h1>
-                <p>High-performance spreadsheet parsing, regex validation, email deduplication, and Microsoft Word DOCX to HTML conversion.</p>
+                <h1>📄 Apache POI: Excel Ingestion, DOCX Extraction &amp; Sample Files</h1>
+                <p>High-performance spreadsheet parsing, regex validation, email deduplication, DOCX to HTML conversion, and verified downloadable sample files ready for immediate execution.</p>
             </div>
 
+            <!-- Downloadable Executable Files Section -->
             <div class="content-card">
-                <h2>📊 Excel Recipient Parsing (XLSX &amp; XLS)</h2>
+                <h2>📁 Executable Sample Files for Download &amp; Testing</h2>
+                <p>These two files are pre-packaged in the repository under the <code>samples/</code> folder and have been verified with automated POI test suites to ensure 100% compatibility with the application's ingestion engine.</p>
+
+                <div class="file-download-grid">
+                    <!-- Excel Card -->
+                    <div class="file-card">
+                        <div>
+                            <div class="file-card-header">
+                                <div class="file-icon excel">XLS</div>
+                                <div class="file-card-title">
+                                    <h3>recipients_sample.xlsx</h3>
+                                    <span>Excel 2007+ (.xlsx) • 12 Verified Recipients</span>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.88rem; color: #475569; margin: 8px 0;">
+                                Contains formatted header columns (<code>First Name</code>, <code>Last Name</code>, <code>Email Address</code>, <code>Phone Number</code>, <code>Company</code>, <code>City</code>), including your test inbox <code>mail.mails4mail@gmail.com</code> and 11 corporate contacts.
+                            </p>
+                        </div>
+                        <a href="samples/recipients_sample.xlsx" download class="download-btn">
+                            ⬇️ Download recipients_sample.xlsx
+                        </a>
+                    </div>
+
+                    <!-- DOCX Card -->
+                    <div class="file-card">
+                        <div>
+                            <div class="file-card-header">
+                                <div class="file-icon word">DOC</div>
+                                <div class="file-card-title">
+                                    <h3>campaign_template_sample.docx</h3>
+                                    <span>Word Document (.docx) • Full Responsive Layout</span>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.88rem; color: #475569; margin: 8px 0;">
+                                Features styled Heading 1 &amp; 2, bold/italic callouts, embedded feature comparison table, and dynamic personalization tokens: <code>{{firstName}}</code>, <code>{{lastName}}</code>, and <code>{{email}}</code>.
+                            </p>
+                        </div>
+                        <a href="samples/campaign_template_sample.docx" download class="download-btn">
+                            ⬇️ Download campaign_template_sample.docx
+                        </a>
+                    </div>
+                </div>
+
+                <h3>📋 Recipient File Data Preview (12 Pre-configured Rows)</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Email Address</th>
+                                <th>Phone Number</th>
+                                <th>Company</th>
+                                <th>City</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background-color: #ecfdf5; font-weight: 600;">
+                                <td>1</td><td>Nikhil</td><td>Developer</td><td>mail.mails4mail@gmail.com</td><td>+91-9876543210</td><td>TechCorp Global</td><td>Bangalore</td>
+                            </tr>
+                            <tr><td>2</td><td>John</td><td>Doe</td><td>john.doe@example.com</td><td>+1-555-0101</td><td>Acme Industries</td><td>New York</td></tr>
+                            <tr><td>3</td><td>Jane</td><td>Smith</td><td>jane.smith@example.org</td><td>+1-555-0102</td><td>Stark Enterprises</td><td>San Francisco</td></tr>
+                            <tr><td>4</td><td>Rahul</td><td>Sharma</td><td>rahul.sharma@example.in</td><td>+91-9812345678</td><td>Infosys Ltd</td><td>Hyderabad</td></tr>
+                            <tr><td>5</td><td>Emily</td><td>Davis</td><td>emily.davis@example.com</td><td>+44-20-7946-0912</td><td>Apex Solutions</td><td>London</td></tr>
+                            <tr><td>6</td><td>Michael</td><td>Brown</td><td>michael.brown@example.co.uk</td><td>+44-20-7946-0913</td><td>Barclays Tech</td><td>Manchester</td></tr>
+                            <tr><td>7</td><td>Priya</td><td>Patel</td><td>priya.patel@example.com</td><td>+91-9988776655</td><td>Tata Consultancy</td><td>Mumbai</td></tr>
+                            <tr><td>8</td><td>David</td><td>Wilson</td><td>david.wilson@example.net</td><td>+1-555-0104</td><td>Oracle Cloud Corp</td><td>Austin</td></tr>
+                            <tr><td>9</td><td>Sarah</td><td>Connor</td><td>sarah.connor@cyberdyne.org</td><td>+1-555-0105</td><td>Cyberdyne Systems</td><td>Los Angeles</td></tr>
+                            <tr><td>10</td><td>Amit</td><td>Verma</td><td>amit.verma@example.com</td><td>+91-9123456780</td><td>Wipro Digital</td><td>Pune</td></tr>
+                            <tr><td>11</td><td>Alice</td><td>Wonderland</td><td>alice.w@example.com</td><td>+1-555-0106</td><td>Looking Glass Inc</td><td>Chicago</td></tr>
+                            <tr><td>12</td><td>Robert</td><td>Taylor</td><td>robert.taylor@example.org</td><td>+1-555-0107</td><td>Global Logistics</td><td>Toronto</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📝 DOCX Template Rendered Structure &amp; Tokens</h3>
+                <div class="callout" style="background:#f8fafc; border-left-color: #2563eb;">
+                    <div class="callout-title">Visual Template Breakdown</div>
+                    <p>• <strong>Heading 1:</strong> <code>Welcome to the MCM Exclusive Enterprise Update, {{firstName}}!</code><br>
+                    • <strong>Salutation:</strong> <code>Dear {{firstName}} {{lastName}},</code><br>
+                    • <strong>Body Text:</strong> <code>We are excited to share our latest high-performance infrastructure release for &lt;strong&gt;Mail Campaign Manager (MCM)&lt;/strong&gt;...</code><br>
+                    • <strong>Feature Comparison Table:</strong> 4 rows &times; 2 columns detailing Redis 7, Oracle Database &amp; Working Hours.<br>
+                    • <strong>Dynamic Tokens:</strong> <code>{{firstName}}</code>, <code>{{lastName}}</code>, <code>{{name}}</code>, <code>{{email}}</code> (automatically replaced during dispatch).</p>
+                </div>
+            </div>
+
+            <!-- Parsing Engine Details & Code -->
+            <div class="content-card">
+                <h2>⚙️ POI Parsing Engine Architecture</h2>
+
+                <h3>1. Excel Recipient Parsing (XLSX &amp; XLS)</h3>
                 <p><code>ExcelRecipientParser</code> uses POI's <code>WorkbookFactory</code> to stream through rows, detect column headers dynamically, validate email addresses via compiled regex, and eliminate duplicates:</p>
                 <pre><code>public ParseResult parseRecipients(InputStream inputStream, Campaign campaign) {
     try (Workbook workbook = WorkbookFactory.create(inputStream)) {
@@ -1069,8 +1245,51 @@ public interface RecipientRepository extends JpaRepository&lt;Recipient, Long&gt
     }
 }</code></pre>
 
-                <h2>📝 DOCX to HTML Conversion</h2>
-                <p><code>DocxContentExtractor</code> parses Word documents via <code>XWPFDocument</code>, preserving headings, bold/italic text, line breaks, and tables while transforming them into responsive HTML email templates.</p>
+                <h3>2. DOCX to HTML Conversion</h3>
+                <p><code>DocxContentExtractor</code> parses Word documents via <code>XWPFDocument</code>, preserving headings, bold/italic text, line breaks, and tables while transforming them into responsive HTML email templates:</p>
+                <pre><code>public String extractToHtml(InputStream docxInputStream) {
+    try (XWPFDocument document = new XWPFDocument(docxInputStream)) {
+        for (XWPFParagraph paragraph : document.getParagraphs()) {
+            // Render Heading 1, Heading 2, Bold & Italic runs
+        }
+        for (XWPFTable table : document.getTables()) {
+            // Convert DOCX tables into responsive HTML &lt;table&gt;
+        }
+    }
+}</code></pre>
+            </div>
+
+            <!-- Live Execution cURL Step-by-Step -->
+            <div class="content-card">
+                <h2>🚀 Live End-to-End Test Workflow</h2>
+                <p>Follow these 4 terminal commands to create a campaign, attach the DOCX template, ingest the sample Excel recipients, and trigger the Redis queue:</p>
+
+                <p><strong>Step 1: Create Draft Campaign</strong></p>
+                <pre><code>curl -X POST http://localhost:8080/api/v1/campaigns \
+  -u admin:admin123 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Live Sample Dispatch Campaign",
+    "subject": "Exclusive Enterprise Release for {{firstName}}",
+    "batchSize": 25,
+    "pauseDurationSeconds": 2
+  }'</code></pre>
+
+                <p><strong>Step 2: Upload DOCX Email Body Template</strong></p>
+                <pre><code>curl -X POST http://localhost:8080/api/v1/campaigns/1/template/docx \
+  -u admin:admin123 \
+  -F "file=@samples/campaign_template_sample.docx"</code></pre>
+
+                <p><strong>Step 3: Upload Excel Recipients File</strong></p>
+                <pre><code>curl -X POST http://localhost:8080/api/v1/campaigns/1/recipients/upload \
+  -u admin:admin123 \
+  -F "file=@samples/recipients_sample.xlsx"</code></pre>
+
+                <p><strong>Step 4: Launch Campaign Execution</strong></p>
+                <pre><code>curl -X PATCH http://localhost:8080/api/v1/campaigns/1/status \
+  -u admin:admin123 \
+  -H "Content-Type: application/json" \
+  -d '{"status": "RUNNING", "reason": "Starting sample batch dispatch"}'</code></pre>
             </div>
 
             <div class="page-nav-bar">
