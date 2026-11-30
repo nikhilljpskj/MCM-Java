@@ -1515,6 +1515,47 @@ ENTRYPOINT ["java", "-XX:+UseG1GC", "-XX:MaxRAMPercentage=75.0", "-jar", "app.ja
                 <h2>🛠️ Docker Compose Stack</h2>
                 <p>Start the entire production ecosystem with a single command:</p>
                 <pre><code>docker-compose up -d</code></pre>
+
+                <h2>⚡ Instant Runner Scripts &amp; Setup Guide</h2>
+                <p>We provide pre-configured launcher scripts for all platforms in the project root to automate build, testing, and execution:</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>File Name</th>
+                                <th>Platform</th>
+                                <th>Usage Command</th>
+                                <th>Key Functions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>RUN.md</strong></td>
+                                <td>Documentation</td>
+                                <td>View file in editor / browser</td>
+                                <td>Complete step-by-step installation, environment variables, credentials &amp; testing guide.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>run.bat</strong></td>
+                                <td>Windows CMD</td>
+                                <td><code>run.bat</code> (or double-click)</td>
+                                <td>Interactive 7-option ASCII menu to run local, Docker, tests, build JAR, or open browser.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>run.ps1</strong></td>
+                                <td>PowerShell</td>
+                                <td><code>.\run.ps1</code> or <code>.\run.ps1 -Mode dev</code></td>
+                                <td>Colored PowerShell script supporting direct CLI flags (<code>dev</code>, <code>docker</code>, <code>test</code>, <code>build</code>).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>run.sh</strong></td>
+                                <td>Linux / macOS</td>
+                                <td><code>chmod +x run.sh &amp;&amp; ./run.sh</code></td>
+                                <td>POSIX bash runner with interactive menu and flag routing.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <div class="page-nav-bar">
