@@ -57,14 +57,25 @@ public class SecurityConfig {
                                 "/js/**",
                                 "/images/**",
                                 "/favicon.ico",
+                                "/login",
+                                "/samples/**",
                                 "/"
                         ).permitAll()
-                        .requestMatchers("/api/v1/campaigns/**").hasAnyRole("ADMIN", "USER")
+                        .requestMatchers("/api/v1/campaigns/**", "/campaigns/**").hasAnyRole("ADMIN", "USER")
                         .requestMatchers("/dashboard/**").hasAnyRole("ADMIN", "USER")
                         .anyRequest().authenticated()
                 )
                 .httpBasic(Customizer.withDefaults())
-                .formLogin(Customizer.withDefaults());
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .defaultSuccessUrl("/dashboard", true)
+                        .permitAll()
+                )
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/login?logout")
+                        .permitAll()
+                );
 
         return http.build();
     }
